@@ -9,7 +9,7 @@ flowchart TB
   api[API על Vercel באזור fra1]
   db[(PostgreSQL + Prisma)]
   bucket[S3 פרטי eu-central-1]
-  mail[SES למייל תזכורת]
+  mail[Resend למייל]
 
   webApp --> api
   mobileApp -.-> api
@@ -29,7 +29,7 @@ flowchart TB
 | מטא-דאטה | PostgreSQL בפרנקפורט | פריזמה, בלי לשמור PDF במסד |
 | קבצים | S3 `eu-central-1`, דלי פרטי | קבצים גדולים, כתובת חתומה זמנית |
 | תזכורות | משימה יומית על Vercel | רצה גם כשהנהג לא מחובר |
-| מייל | SES בפרנקפורט | יוצא מהמשימה היומית |
+| מייל | Resend, דומיין `approvals.yetech.dev` | קוד סיסמה, אישור הרשמה, ותזכורת. בלי המסמך עצמו |
 
 ברירת המחדל של Vercel היא מזרח ארה״ב. בלי נעילה ל-`fra1`, כל קריאת קובץ חוצה יבשות. האזור נעול ב-`vercel.json`.
 

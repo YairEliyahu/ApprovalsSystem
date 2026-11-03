@@ -12,15 +12,32 @@ model User {
   id                      String   @id @default(cuid())
   name                    String
   email                   String   @unique
-  passwordHash            String
+  /// ריק כשהחשבון נפתח רק עם Google. טופס האימייל עדיין דורש סיסמה.
+  passwordHash            String?
+  googleSub               String?  @unique
   phone                   String?
   defaultReminderLeadDays Int      @default(30)
   createdAt               DateTime @default(now())
   updatedAt               DateTime @updatedAt
 
-  documents  Document[]
-  sessions   Session[]
-  shareLinks ShareLink[]
+  documents      Document[]
+  sessions       Session[]
+  shareLinks     ShareLink[]
+  passwordResets PasswordReset[]
+}
+
+/// קוד חד-פעמי לאיפוס סיסמה. הקוד עצמו נשמר רק כ-hash.
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int       @default(0)
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
 }
 
 /// התחברות של מכשיר אחד. ביטול השורה מנתק את המכשיר.

@@ -1,6 +1,6 @@
 # סביבות, גיט וסודות
 
-כל השירותים בפרנקפורט, ליד הפונקציות של Vercel.
+המסד, הקבצים והפונקציות בפרנקפורט. המייל יוצא דרך Resend.
 
 ```mermaid
 flowchart LR
@@ -9,12 +9,12 @@ flowchart LR
   vercel[Vercel fra1]
   neon[Postgres פרנקפורט]
   s3[S3 פרנקפורט]
-  ses[SES פרנקפורט]
+  resend[Resend]
 
   laptop --> github --> vercel
   vercel --> neon
   vercel --> s3
-  vercel --> ses
+  vercel --> resend
 ```
 
 ## גיט
@@ -70,8 +70,10 @@ CORS על הדלי מאפשר העלאה מהדפדפן רק מהכתובת המ
 | `S3_BUCKET` | שם הדלי |
 | `SESSION_SECRET` | חתימת עוגיית הסשן |
 | `APP_URL` | כתובת הווב, לקישורי השיתוף |
-
-SES יתווסף בשלב התזכורות: אזור, כתובת שולח, ומפתחות אם הם נפרדים.
+| `RESEND_API_KEY` | מפתח Sending access של Resend, רק למערכת הזו |
+| `MAIL_FROM` | כתובת שולח על דומיין מאומת, למשל `Approvals <noreply@approvals.yetech.dev>` |
+| `GOOGLE_CLIENT_ID` | מזהה לקוח OAuth של Google, מסוג Web |
+| `GOOGLE_CLIENT_SECRET` | הסוד של אותו לקוח |
 
 ## מה לא שולחים אליי
 

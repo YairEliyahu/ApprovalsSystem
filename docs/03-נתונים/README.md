@@ -7,6 +7,7 @@ erDiagram
   User ||--o{ Document : owns
   User ||--o{ Session : has
   User ||--o{ ShareLink : creates
+  User ||--o{ PasswordReset : resets
   Document ||--o{ ShareItem : included
   ShareLink ||--o{ ShareItem : contains
   ShareLink ||--o{ ShareView : logged
@@ -15,7 +16,11 @@ erDiagram
 
 ## User
 
-הנהג. שם, אימייל ייחודי, `passwordHash`, טלפון אופציונלי, ו-`defaultReminderLeadDays` (ברירת מחדל מוצעת: 30).
+הנהג. שם, אימייל ייחודי, `passwordHash` אופציונלי, `googleSub` אופציונלי, טלפון, ו-`defaultReminderLeadDays` (ברירת מחדל מוצעת: 30). חשבון שנפתח רק עם Google נשמר בלי סיסמה. טופס האימייל עדיין דורש סיסמה, ובלעדיה אין כניסה.
+
+## PasswordReset
+
+קוד חד-פעמי לאיפוס סיסמה. נשמר רק כ-hash, עם תאריך תפוגה, מספר ניסיונות, ותאריך שימוש. אחרי איפוס מוצלח השורה מסומנת כמשומשת וכל הסשנים של הנהג מבוטלים.
 
 ## Session
 
