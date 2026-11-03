@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// הנהג. הסיסמה נשמרת רק כ-hash.
+model User {
+  id                      String   @id @default(cuid())
+  name                    String
+  email                   String   @unique
+  passwordHash            String
+  phone                   String?
+  defaultReminderLeadDays Int      @default(30)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  documents  Document[]
+  sessions   Session[]
+  shareLinks ShareLink[]
+}
+
+/// התחברות של מכשיר אחד. ביטול השורה מנתק את המכשיר.
+model Session {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  deviceName String?
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+/// אישור אחד. המצב בתוקף / עומד לפוג / פג מחושב מ-expiresAt ולא נשמר כאן.
+model Document {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  issuedAt         DateTime?
+  expiresAt        DateTime
+  reminderLeadDays Int?
+  originalKey      String
+  normalizedKey    String
+  mimeType         String
+  pageCount        Int       @default(1)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  shareItems   ShareItem[]
+  reminderLogs ReminderLog[]
+
+  @@index([userId, expiresAt])
+}
+
+/// קישור זמני. הטוקן שבכתובת נשמר רק כ-hash.
+model ShareLink {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  bundleKey String?
+  createdAt DateTime  @default(now())
+
+  items ShareItem[]
+  views ShareView[]
+
+  @@index([userId])
+}
+
+/// מסמך שנכלל בקישור, לפי סדר ההופעה ב-PDF.
+model ShareItem {
+  id          String    @id @default(cuid())
+  shareLinkId String
+  shareLink   ShareLink @relation(fields: [shareLinkId], references: [id], onDelete: Cascade)
+  documentId  String
+  document    Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  sortOrder   Int
+
+  @@unique([shareLinkId, documentId])
+  @@index([documentId])
+}
+
+enum ShareAction {
+  VIEW
+  DOWNLOAD_DOCUMENT
+  DOWNLOAD_BUNDLE
+}
+
+model ShareView {
+  id          String      @id @default(cuid())
+  shareLinkId String
+  shareLink   ShareLink   @relation(fields: [shareLinkId], references: [id], onDelete: Cascade)
+  action      ShareAction
+  createdAt   DateTime    @default(now())
+
+  @@index([shareLinkId, createdAt])
+}
+
+enum ReminderChannel {
+  EMAIL
+  PUSH
+}
+
+/// שליחה אחת לחלון תזכורת. remindOn הוא תאריך התוקף שעליו נשלחה.
+model ReminderLog {
+  id         String          @id @default(cuid())
+  documentId String
+  document   Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  channel    ReminderChannel
+  sentTo     String
+  remindOn   DateTime        @db.Date
+  sentAt     DateTime        @default(now())
+
+  @@unique([documentId, channel, remindOn])
+  @@index([documentId])
+}
