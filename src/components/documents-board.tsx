@@ -374,7 +374,7 @@ export function DocumentsBoard({
           {shown.length === 0 ? (
             <p className="mt-6 text-sm text-gray-500">{copy.folderEmpty}</p>
           ) : (
-            <ul className="mt-4 grid gap-3">
+            <ul className="mt-4 grid min-w-0 gap-3">
               {shown.map((document) => (
                 <DocumentCard
                   key={document.id}
@@ -400,7 +400,7 @@ export function DocumentsBoard({
             <div className="mt-10">
               <h2 className="text-lg font-bold text-gray-800">{copy.documentsHistory}</h2>
               <p className="mt-1 text-sm text-gray-500">{copy.documentsHistoryEmpty}</p>
-              <ul className="mt-3 grid gap-3">
+              <ul className="mt-3 grid min-w-0 gap-3">
                 {folderHistory.map((document) => (
                   <DocumentCard
                     key={document.id}
@@ -801,12 +801,12 @@ function DocumentCard({
   onDelete?: () => void;
 }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-4 shadow-sm">
-      <div>
+    <li className="flex min-w-0 flex-col items-stretch gap-3 rounded-2xl bg-white px-4 py-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="min-w-0">
         <p className="font-semibold text-gray-800">{document.title}</p>
         <p className="mt-1 text-sm text-gray-500">{dateLabel}</p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         <span
           className={cn(
             "rounded-full px-3 py-1 text-xs font-semibold",
@@ -830,7 +830,7 @@ function DocumentCard({
             aria-label={moveLabel}
             value={document.folderId ?? ""}
             onChange={(event) => onMove(event.target.value)}
-            className="rounded-lg border border-gray-200 bg-white px-2 py-1 text-sm text-gray-700"
+            className="max-w-full rounded-lg border border-gray-200 bg-white px-2 py-1 text-sm text-gray-700"
           >
             <option value="">{noneLabel}</option>
             {folders.map((folder) => (
