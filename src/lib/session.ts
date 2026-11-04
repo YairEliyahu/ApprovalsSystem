@@ -39,7 +39,9 @@ export async function currentUser() {
 
   const session = await getPrisma().session.findUnique({
     where: { tokenHash: hashSessionToken(token) },
-    include: { user: { select: { id: true, name: true, email: true, phone: true } } },
+    include: {
+      user: { select: { id: true, name: true, email: true, phone: true, defaultReminderLeadDays: true } },
+    },
   });
 
   if (!session || session.revokedAt || session.expiresAt <= new Date()) return null;

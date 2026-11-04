@@ -18,3 +18,5 @@
 | 0001 | 3 בנובמבר 2026 | `20261103091446_init` | [0001-init.md](0001-init.md) | יצירת כל הטבלאות הראשונות על Neon בפרנקפורט |
 | 0002 | 3 בנובמבר 2026 | `20261103125444_password_reset` | [0002-password-reset.md](0002-password-reset.md) | טבלת קוד חד-פעמי לאיפוס סיסמה |
 | 0003 | 3 בנובמבר 2026 | `20261103133500_google_auth` | [0003-google-auth.md](0003-google-auth.md) | סיסמה אופציונלית ומזהה Google |
+| 0004 | 3 בנובמבר 2026 | `20261103180000_document_history` | [0004-document-history.md](0004-document-history.md) | היסטוריה לאישור שהוחלף |
+| 0005 | 3 בנובמבר 2026 | `20261103190000_document_folders` | [0005-document-folders.md](0005-document-folders.md) | תיקיות לאישורים |

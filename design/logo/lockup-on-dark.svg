@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 64" fill="none" role="img" aria-label="ApproveFlow">
+  <rect x="14" y="8" width="40" height="46" rx="8" fill="#312E81"/>
+  <path fill="#818CF8" d="M16 14h20l12 12v26a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/>
+  <path fill="#EEF2FF" d="M36 14l12 12H36V14z"/>
+  <path d="M17 40.5 25 48.5 39 32" stroke="#5EEAD4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="74" y="44" fill="#F8FAFC" font-family="Outfit, Avenir Next, sans-serif" font-size="32" font-weight="500" letter-spacing="-0.04em">ApproveFlow</text>
+</svg>

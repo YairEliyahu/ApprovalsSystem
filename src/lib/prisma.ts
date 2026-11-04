@@ -6,7 +6,8 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 export function getPrisma(): PrismaClient {
-  if (globalForPrisma.prisma) {
+  // אחרי מיגרציה שרת הפיתוח עלול להחזיק לקוח ישן. לקוח בלי Folder מוחלף.
+  if (globalForPrisma.prisma && "folder" in globalForPrisma.prisma) {
     return globalForPrisma.prisma;
   }
 

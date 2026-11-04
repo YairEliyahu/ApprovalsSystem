@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Approvals — תצוגת לוגו</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef2f6;
+        --ink: #0b1020;
+        --muted: #64748b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+
+      main {
+        width: min(1040px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0 72px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Outfit, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .lead {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        margin-top: 28px;
+        background: #fff;
+        border-radius: 20px;
+        min-height: 280px;
+        display: grid;
+        place-items: center;
+        padding: 48px 24px;
+      }
+
+      .lockup {
+        width: min(460px, 100%);
+        height: auto;
+        color: var(--ink);
+      }
+
+      .pair {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      @media (min-width: 800px) {
+        .pair {
+          grid-template-columns: 1.4fr 0.6fr;
+        }
+      }
+
+      figure {
+        margin: 0;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      figcaption {
+        padding: 12px 16px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .stage {
+        min-height: 180px;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        direction: ltr;
+      }
+
+      .stage.bar {
+        min-height: 72px;
+        padding: 0 20px;
+        justify-content: start;
+      }
+
+      .light {
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .light figcaption {
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .dark {
+        background: #0b1020;
+        color: #f8fafc;
+      }
+
+      .dark figcaption {
+        background: #0b1020;
+        color: #e2e8f0;
+      }
+
+      .icon-stage {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 18px;
+        direction: ltr;
+      }
+
+      .icon-stage img {
+        display: block;
+      }
+
+      .s16 { width: 16px; height: 16px; }
+      .s32 { width: 32px; height: 32px; }
+      .s64 { width: 64px; height: 64px; }
+
+      .bar {
+        margin-top: 16px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+        direction: ltr;
+      }
+
+      .bar img {
+        height: 28px;
+        width: auto;
+      }
+
+      .bar.light { background: #fff; color: var(--ink); }
+      .bar.dark { background: #0b1020; color: #f8fafc; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Approvals</h1>
+      <p class="lead">ארנק מסמכים, והמסמך הקדמי מסומן כתקף.</p>
+
+      <div class="hero light">
+        <img class="lockup" src="lockup.svg" alt="לוגו Approvals" />
+      </div>
+
+      <section class="pair" aria-label="הלוגו בגודל כותרת">
+        <figure class="light">
+          <div class="stage bar light">
+            <img src="lockup.svg" alt="הלוגו בכותרת בהירה" />
+          </div>
+          <figcaption>כותרת על רקע בהיר</figcaption>
+        </figure>
+        <figure class="dark">
+          <div class="stage bar dark">
+            <img src="lockup-on-dark.svg" alt="הלוגו בכותרת כהה" />
+          </div>
+          <figcaption>כותרת על רקע כהה</figcaption>
+        </figure>
+      </section>
+
+      <section class="pair" aria-label="אייקון בגדלים שונים">
+        <figure class="light">
+          <div class="stage icon-stage light">
+            <img class="s64" src="icon.svg" alt="" />
+            <img class="s32" src="icon.svg" alt="" />
+            <img class="s16" src="icon.svg" alt="אייקון Approvals בגדלים 64, 32 ו-16 פיקסלים על רקע בהיר" />
+          </div>
+          <figcaption>אייקון — 64, 32, 16</figcaption>
+        </figure>
+        <figure class="dark">
+          <div class="stage icon-stage dark">
+            <img class="s64" src="icon.svg" alt="אייקון Approvals על רקע כהה" />
+          </div>
+          <figcaption>אייקון על רקע כהה</figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>

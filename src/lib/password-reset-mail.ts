@@ -2,19 +2,19 @@ import { direction, type Locale } from "@/i18n/locale";
 
 const copy = {
   he: {
-    brand: "מערכת אישורים",
+    brand: "ApproveFlow",
     subject: "קוד לאיפוס הסיסמה",
     title: "קוד לאיפוס הסיסמה",
     body: "הקוד תקף ל-10 דקות. אם לא ביקשת איפוס, אפשר להתעלם מהמייל.",
   },
   ar: {
-    brand: "نظام التصاريح",
+    brand: "ApproveFlow",
     subject: "رمز إعادة تعيين كلمة المرور",
     title: "رمز إعادة تعيين كلمة المرور",
     body: "الرمز صالح لمدة 10 دقائق. إذا لم تطلب إعادة التعيين، يمكنك تجاهل هذه الرسالة.",
   },
   en: {
-    brand: "Approvals",
+    brand: "ApproveFlow",
     subject: "Your password reset code",
     title: "Your password reset code",
     body: "This code is valid for 10 minutes. If you didn't ask to reset your password, you can ignore this email.",

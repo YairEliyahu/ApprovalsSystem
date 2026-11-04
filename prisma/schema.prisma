@@ -21,6 +21,7 @@ model User {
   updatedAt               DateTime @updatedAt
 
   documents      Document[]
+  folders        Folder[]
   sessions       Session[]
   shareLinks     ShareLink[]
   passwordResets PasswordReset[]
@@ -54,11 +55,26 @@ model Session {
   @@index([userId])
 }
 
+/// תיקייה של אישורים אצל נהג אחד.
+model Folder {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime @default(now())
+
+  documents Document[]
+
+  @@index([userId])
+}
+
 /// אישור אחד. המצב בתוקף / עומד לפוג / פג מחושב מ-expiresAt ולא נשמר כאן.
 model Document {
   id               String    @id @default(cuid())
   userId           String
   user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId         String?
+  folder           Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
   title            String
   issuedAt         DateTime?
   expiresAt        DateTime
@@ -67,6 +83,12 @@ model Document {
   normalizedKey    String
   mimeType         String
   pageCount        Int       @default(1)
+  /// מתי האישור הוחלף ועבר להיסטוריה. ריק כשהוא עדיין הפעיל.
+  archivedAt       DateTime?
+  /// האישור החדש שהחליף את זה.
+  replacedById     String?   @unique
+  replacedBy       Document? @relation("DocumentRenewal", fields: [replacedById], references: [id], onDelete: SetNull)
+  replaces         Document? @relation("DocumentRenewal")
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
@@ -74,6 +96,8 @@ model Document {
   reminderLogs ReminderLog[]
 
   @@index([userId, expiresAt])
+  @@index([userId, archivedAt])
+  @@index([folderId])
 }
 
 /// קישור זמני. הטוקן שבכתובת נשמר רק כ-hash.

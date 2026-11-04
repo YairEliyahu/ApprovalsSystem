@@ -47,6 +47,89 @@ export type SignInCopy = {
   passwordRequired: string;
   signedIn: string;
   logout: string;
+  navDocuments: string;
+  navShare: string;
+  navSettings: string;
+  documentsEmptyTitle: string;
+  documentsEmpty: string;
+  documentsUpload: string;
+  documentsUploadLater: string;
+  documentsFormTitle: string;
+  documentsRenewTitle: string;
+  documentTitleLabel: string;
+  documentTitlePlaceholder: string;
+  documentExpiresLabel: string;
+  documentExpiresFuture: string;
+  documentDay: string;
+  documentMonth: string;
+  documentYear: string;
+  documentFileLabel: string;
+  documentFileChoose: string;
+  documentFileHint: string;
+  documentFilePhoto: string;
+  documentFilePdf: string;
+  documentFileRejected: string;
+  documentSave: string;
+  documentUploading: string;
+  documentUploadFailed: string;
+  documentInvalid: string;
+  documentRenew: string;
+  documentView: string;
+  documentDelete: string;
+  documentDeleteTitle: string;
+  documentDeleteConfirm: string;
+  documentDeleteYes: string;
+  documentDeleted: string;
+  documentDeleteFailed: string;
+  documentArchive: string;
+  documentArchiveTitle: string;
+  documentArchiveConfirm: string;
+  documentArchiveFailed: string;
+  documentCancel: string;
+  documentsHistory: string;
+  documentsHistoryEmpty: string;
+  foldersTitle: string;
+  folderCreate: string;
+  folderNamePlaceholder: string;
+  folderNone: string;
+  folderLoose: string;
+  folderBack: string;
+  folderEmpty: string;
+  folderMove: string;
+  folderPermits: string;
+  folderInvalid: string;
+  statusExpired: string;
+  shareTitle: string;
+  shareLead: string;
+  shareEmpty: string;
+  sharePick: string;
+  shareSelectAll: string;
+  shareClear: string;
+  shareNoneSelected: string;
+  shareDuration: string;
+  shareMinutes15: string;
+  shareMinutes60: string;
+  shareDay: string;
+  shareCreate: string;
+  shareCreating: string;
+  shareRevoke: string;
+  shareUntil: string;
+  shareCount: string;
+  shareFailed: string;
+  shareCopy: string;
+  shareCopied: string;
+  shareReplace: string;
+  shareLiveWithoutCode: string;
+  shareInactive: string;
+  settingsTitle: string;
+  settingsReminder: string;
+  settingsReminderHint: string;
+  settingsDays7: string;
+  settingsDays14: string;
+  settingsDays30: string;
+  settingsDays60: string;
+  settingsSaved: string;
+  settingsSaveFailed: string;
   emailTaken: string;
   emailNotRegistered: string;
   nameInvalid: string;
@@ -83,10 +166,10 @@ export type SignInCopy = {
 
 export const dictionary: Record<Locale, SignInCopy> = {
   he: {
-    title: "מערכת אישורים",
-    description: "ארנק אישורים לנהגים ולהצגה לקצין בטיחות",
-    brand: "מערכת אישורים",
-    brandText: "התחברות לארנק האישורים שלך, להצגה לקצין בטיחות",
+    title: "ApproveFlow",
+    description: "ארנק מסמכים ואישורי בטיחות לנהגים, להצגה לקצין בטיחות",
+    brand: "ApproveFlow",
+    brandText: "מערכת לניהול מסמכים ואישורי בטיחות",
     permitLicense: "רישיון נהיגה",
     permitMedical: "אישור רפואי",
     permitInsurance: "ביטוח",
@@ -129,6 +212,89 @@ export const dictionary: Record<Locale, SignInCopy> = {
     passwordRequired: "יש להזין סיסמה",
     signedIn: "התחברת בהצלחה",
     logout: "התנתקות",
+    navDocuments: "המסמכים שלי",
+    navShare: "יצירת ברקוד",
+    navSettings: "הגדרות",
+    documentsEmptyTitle: "אין עדיין אישורים",
+    documentsEmpty: "כשתעלה רישיון, אישור רפואי או ביטוח, הם יופיעו כאן עם תאריך תוקף.",
+    documentsUpload: "העלאת אישור",
+    documentsUploadLater: "ההעלאה תחובר בשלב הבא, יחד עם אחסון הקבצים.",
+    documentsFormTitle: "אישור חדש",
+    documentsRenewTitle: "חידוש אישור",
+    documentTitleLabel: "שם האישור",
+    documentTitlePlaceholder: "למשל רישיון נהיגה",
+    documentExpiresLabel: "תאריך תוקף",
+    documentExpiresFuture: "התוקף חייב להיות אחרי היום, לפי שעון ישראל",
+    documentDay: "יום",
+    documentMonth: "חודש",
+    documentYear: "שנה",
+    documentFileLabel: "קובץ",
+    documentFileChoose: "בחירת קובץ",
+    documentFileHint: "JPEG, PNG, PDF או HEIC, עד 20MB",
+    documentFilePhoto: "תמונה",
+    documentFilePdf: "PDF",
+    documentFileRejected: "אפשר לבחור רק JPEG, PNG, HEIC או PDF",
+    documentSave: "שמירה",
+    documentUploading: "מעלה...",
+    documentUploadFailed: "ההעלאה לא הושלמה. נסה שוב",
+    documentInvalid: "יש למלא שם, תאריך תוקף וקובץ נתמך",
+    documentRenew: "חידוש",
+    documentView: "צפייה",
+    documentDelete: "מחיקה",
+    documentDeleteTitle: "מחיקה לצמיתות",
+    documentDeleteConfirm: "האם אתה בטוח שברצונך למחוק את המסמך לצמיתות?",
+    documentDeleteYes: "כן",
+    documentDeleted: "המסמך נמחק בהצלחה",
+    documentDeleteFailed: "לא הצלחנו למחוק את האישור.",
+    documentArchive: "ארכיון",
+    documentArchiveTitle: "העברה לארכיון",
+    documentArchiveConfirm: "האישור יישמר בארכיון והקובץ לא יימחק. לא יישלחו עליו תזכורות לחידוש, והוא לא ייכלל בברקוד חדש.",
+    documentArchiveFailed: "לא הצלחנו להעביר את האישור לארכיון.",
+    documentCancel: "ביטול",
+    documentsHistory: "ארכיון",
+    documentsHistoryEmpty: "אישור בארכיון נשמר כאן, בלי תזכורת לחידוש.",
+    foldersTitle: "תיקיות",
+    folderCreate: "תיקייה חדשה",
+    folderNamePlaceholder: "למשל רישיונות",
+    folderNone: "בלי תיקייה",
+    folderLoose: "מחוץ לתיקיות",
+    folderBack: "כל התיקיות",
+    folderEmpty: "בתיקייה הזו אין עדיין אישורים. אפשר להעלות לכאן או להעביר אישור קיים.",
+    folderMove: "תיקייה",
+    folderPermits: "אישורים",
+    folderInvalid: "שם התיקייה צריך לפחות שתי אותיות",
+    statusExpired: "פג תוקף",
+    shareTitle: "יצירת ברקוד",
+    shareLead: "בוחרים אילו אישורים נכנסים לברקוד. סריקה פותחת PDF אחד עם מה שנבחר.",
+    shareEmpty: "אין עדיין אישורים פעילים. אחרי הוספת אישור אפשר ליצור ברקוד.",
+    sharePick: "אישורים לברקוד",
+    shareSelectAll: "סימון הכל",
+    shareClear: "ניקוי",
+    shareNoneSelected: "צריך לסמן לפחות אישור אחד",
+    shareDuration: "לכמה זמן הקישור פתוח",
+    shareMinutes15: "15 דקות",
+    shareMinutes60: "שעה",
+    shareDay: "יממה",
+    shareCreate: "יצירת ברקוד",
+    shareCreating: "מכין את ה-PDF...",
+    shareRevoke: "ביטול הקישור",
+    shareUntil: "הקישור פתוח עד",
+    shareCount: "אישורים בקובץ",
+    shareFailed: "לא הצלחנו ליצור את הברקוד. נסה שוב",
+    shareCopy: "העתקת הקישור",
+    shareCopied: "הקישור הועתק",
+    shareReplace: "יצירת ברקוד חדש",
+    shareLiveWithoutCode: "יש קישור פעיל, אבל הברקוד נשמר רק במכשיר שיצר אותו. יצירה חדשה מחליפה את הקישור.",
+    shareInactive: "הקישור אינו פעיל",
+    settingsTitle: "הגדרות",
+    settingsReminder: "מתי מתקבלת התראה",
+    settingsReminderHint: "התראה לפני שתוקף האישור נגמר. חל על כל האישורים, אלא אם לאישור הוגדר מועד אחר.",
+    settingsDays7: "שבוע לפני",
+    settingsDays14: "שבועיים לפני",
+    settingsDays30: "חודש לפני",
+    settingsDays60: "חודשיים לפני",
+    settingsSaved: "נשמר",
+    settingsSaveFailed: "לא נשמר. נסה שוב",
     emailTaken: "האימייל כבר רשום",
     emailNotRegistered: "האימייל לא רשום",
     nameInvalid: "יש להזין שם פרטי ושם משפחה",
@@ -163,10 +329,10 @@ export const dictionary: Record<Locale, SignInCopy> = {
     },
   },
   ar: {
-    title: "نظام التصاريح",
-    description: "محفظة تصاريح للسائقين ولعرضها على مسؤول السلامة",
-    brand: "نظام التصاريح",
-    brandText: "سجّل الدخول إلى محفظة التصاريح لعرضها على مسؤول السلامة",
+    title: "ApproveFlow",
+    description: "محفظة مستندات وتصاريح سلامة للسائقين، لعرضها على مسؤول السلامة",
+    brand: "ApproveFlow",
+    brandText: "نظام لإدارة المستندات وتصاريح السلامة",
     permitLicense: "رخصة القيادة",
     permitMedical: "شهادة طبية",
     permitInsurance: "تأمين",
@@ -209,6 +375,89 @@ export const dictionary: Record<Locale, SignInCopy> = {
     passwordRequired: "أدخل كلمة المرور",
     signedIn: "تم تسجيل الدخول",
     logout: "تسجيل الخروج",
+    navDocuments: "مستنداتي",
+    navShare: "إنشاء باركود",
+    navSettings: "الإعدادات",
+    documentsEmptyTitle: "لا توجد تصاريح بعد",
+    documentsEmpty: "عند رفع رخصة أو شهادة طبية أو تأمين، ستظهر هنا مع تاريخ الصلاحية.",
+    documentsUpload: "رفع تصريح",
+    documentsUploadLater: "الرفع سيتصل في المرحلة التالية مع تخزين الملفات.",
+    documentsFormTitle: "تصريح جديد",
+    documentsRenewTitle: "تجديد تصريح",
+    documentTitleLabel: "اسم التصريح",
+    documentTitlePlaceholder: "مثلاً رخصة القيادة",
+    documentExpiresLabel: "تاريخ الصلاحية",
+    documentExpiresFuture: "يجب أن يكون تاريخ الصلاحية بعد اليوم، بتوقيت إسرائيل",
+    documentDay: "يوم",
+    documentMonth: "شهر",
+    documentYear: "سنة",
+    documentFileLabel: "ملف",
+    documentFileChoose: "اختيار ملف",
+    documentFileHint: "JPEG أو PNG أو PDF أو HEIC، حتى 20MB",
+    documentFilePhoto: "صورة",
+    documentFilePdf: "PDF",
+    documentFileRejected: "يمكن اختيار JPEG أو PNG أو HEIC أو PDF فقط",
+    documentSave: "حفظ",
+    documentUploading: "جارٍ الرفع...",
+    documentUploadFailed: "لم يكتمل الرفع. حاول مرة أخرى",
+    documentInvalid: "أدخل الاسم وتاريخ الصلاحية وملفاً مدعوماً",
+    documentRenew: "تجديد",
+    documentView: "عرض",
+    documentDelete: "حذف",
+    documentDeleteTitle: "حذف نهائي",
+    documentDeleteConfirm: "هل أنت متأكد أنك تريد حذف المستند نهائياً؟",
+    documentDeleteYes: "نعم",
+    documentDeleted: "تم حذف المستند بنجاح",
+    documentDeleteFailed: "تعذر حذف التصريح.",
+    documentArchive: "أرشيف",
+    documentArchiveTitle: "نقل إلى الأرشيف",
+    documentArchiveConfirm: "يبقى التصريح محفوظاً في الأرشيف ولن يُحذف الملف. لن تُرسل تذكيرات تجديده ولن يدخل في رمز جديد.",
+    documentArchiveFailed: "تعذر نقل التصريح إلى الأرشيف.",
+    documentCancel: "إلغاء",
+    documentsHistory: "الأرشيف",
+    documentsHistoryEmpty: "التصريح المؤرشف يبقى هنا، بدون تذكير بالتجديد.",
+    foldersTitle: "مجلدات",
+    folderCreate: "مجلد جديد",
+    folderNamePlaceholder: "مثلاً الرخص",
+    folderNone: "بدون مجلد",
+    folderLoose: "خارج المجلدات",
+    folderBack: "كل المجلدات",
+    folderEmpty: "لا توجد تصاريح في هذا المجلد بعد. يمكن الرفع إليه أو نقل تصريح موجود.",
+    folderMove: "مجلد",
+    folderPermits: "تصاريح",
+    folderInvalid: "اسم المجلد يحتاج حرفين على الأقل",
+    statusExpired: "منتهي",
+    shareTitle: "إنشاء باركود",
+    shareLead: "اختر التصاريح التي تدخل في الباركود. المسح يفتح ملف PDF واحداً بما اخترته.",
+    shareEmpty: "لا توجد تصاريح نشطة بعد. بعد إضافة تصريح يمكن إنشاء باركود.",
+    sharePick: "التصاريح في الباركود",
+    shareSelectAll: "تحديد الكل",
+    shareClear: "مسح",
+    shareNoneSelected: "اختر تصريحاً واحداً على الأقل",
+    shareDuration: "مدة فتح الرابط",
+    shareMinutes15: "15 دقيقة",
+    shareMinutes60: "ساعة",
+    shareDay: "يوم",
+    shareCreate: "إنشاء باركود",
+    shareCreating: "جارٍ تجهيز PDF...",
+    shareRevoke: "إلغاء الرابط",
+    shareUntil: "الرابط مفتوح حتى",
+    shareCount: "تصاريح في الملف",
+    shareFailed: "تعذر إنشاء الباركود. حاول مرة أخرى",
+    shareCopy: "نسخ الرابط",
+    shareCopied: "تم نسخ الرابط",
+    shareReplace: "إنشاء باركود جديد",
+    shareLiveWithoutCode: "يوجد رابط نشط، لكن الباركود محفوظ فقط في الجهاز الذي أنشأه. الإنشاء من جديد يستبدل الرابط.",
+    shareInactive: "الرابط غير نشط",
+    settingsTitle: "الإعدادات",
+    settingsReminder: "متى يصل التنبيه",
+    settingsReminderHint: "تنبيه قبل انتهاء صلاحية التصريح. يسري على كل التصاريح، إلا إذا حُدد موعد آخر لتصريح واحد.",
+    settingsDays7: "قبل أسبوع",
+    settingsDays14: "قبل أسبوعين",
+    settingsDays30: "قبل شهر",
+    settingsDays60: "قبل شهرين",
+    settingsSaved: "تم الحفظ",
+    settingsSaveFailed: "لم يُحفظ. حاول مرة أخرى",
     emailTaken: "البريد الإلكتروني مسجّل بالفعل",
     emailNotRegistered: "البريد الإلكتروني غير مسجّل",
     nameInvalid: "أدخل الاسم الأول واسم العائلة",
@@ -243,10 +492,10 @@ export const dictionary: Record<Locale, SignInCopy> = {
     },
   },
   en: {
-    title: "Approvals",
-    description: "A permit wallet for drivers to present documents to a safety officer",
-    brand: "Approvals",
-    brandText: "Sign in to your permit wallet and present documents to a safety officer",
+    title: "ApproveFlow",
+    description: "A wallet of safety documents and permits for drivers to present to a safety officer",
+    brand: "ApproveFlow",
+    brandText: "Safety documents and permits, ready to present",
     permitLicense: "Driving licence",
     permitMedical: "Medical certificate",
     permitInsurance: "Insurance",
@@ -289,6 +538,89 @@ export const dictionary: Record<Locale, SignInCopy> = {
     passwordRequired: "Enter your password",
     signedIn: "You're signed in",
     logout: "Log out",
+    navDocuments: "My documents",
+    navShare: "Create barcode",
+    navSettings: "Settings",
+    documentsEmptyTitle: "No permits yet",
+    documentsEmpty: "When you add a licence, medical certificate, or insurance, it will show here with its expiry date.",
+    documentsUpload: "Upload a permit",
+    documentsUploadLater: "Upload connects in the next step, together with file storage.",
+    documentsFormTitle: "New permit",
+    documentsRenewTitle: "Renew a permit",
+    documentTitleLabel: "Permit name",
+    documentTitlePlaceholder: "For example, driving licence",
+    documentExpiresLabel: "Expiry date",
+    documentExpiresFuture: "The expiry must be after today, in Israel time",
+    documentDay: "Day",
+    documentMonth: "Month",
+    documentYear: "Year",
+    documentFileLabel: "File",
+    documentFileChoose: "Choose a file",
+    documentFileHint: "JPEG, PNG, PDF, or HEIC, up to 20MB",
+    documentFilePhoto: "Photo",
+    documentFilePdf: "PDF",
+    documentFileRejected: "Only JPEG, PNG, HEIC, or PDF can be chosen",
+    documentSave: "Save",
+    documentUploading: "Uploading...",
+    documentUploadFailed: "The upload did not finish. Try again",
+    documentInvalid: "Enter a name, an expiry date, and a supported file",
+    documentRenew: "Renew",
+    documentView: "View",
+    documentDelete: "Delete",
+    documentDeleteTitle: "Delete permanently",
+    documentDeleteConfirm: "Are you sure you want to permanently delete this document?",
+    documentDeleteYes: "Yes",
+    documentDeleted: "The document was deleted",
+    documentDeleteFailed: "The permit could not be deleted.",
+    documentArchive: "Archive",
+    documentArchiveTitle: "Move to archive",
+    documentArchiveConfirm: "The permit stays in the archive and the file is not deleted. It will not get renewal reminders and will not be added to a new barcode.",
+    documentArchiveFailed: "The permit could not be archived.",
+    documentCancel: "Cancel",
+    documentsHistory: "Archive",
+    documentsHistoryEmpty: "An archived permit stays here, without a renewal reminder.",
+    foldersTitle: "Folders",
+    folderCreate: "New folder",
+    folderNamePlaceholder: "For example, licences",
+    folderNone: "No folder",
+    folderLoose: "Outside folders",
+    folderBack: "All folders",
+    folderEmpty: "This folder has no permits yet. Upload one here, or move an existing permit in.",
+    folderMove: "Folder",
+    folderPermits: "permits",
+    folderInvalid: "A folder name needs at least two characters",
+    statusExpired: "Expired",
+    shareTitle: "Create barcode",
+    shareLead: "Choose which permits go into the barcode. Scanning it opens one PDF with that selection.",
+    shareEmpty: "There are no active permits yet. After you add one, you can create a barcode.",
+    sharePick: "Permits in the barcode",
+    shareSelectAll: "Select all",
+    shareClear: "Clear",
+    shareNoneSelected: "Choose at least one permit",
+    shareDuration: "How long the link stays open",
+    shareMinutes15: "15 minutes",
+    shareMinutes60: "1 hour",
+    shareDay: "24 hours",
+    shareCreate: "Create barcode",
+    shareCreating: "Preparing the PDF...",
+    shareRevoke: "Cancel link",
+    shareUntil: "The link stays open until",
+    shareCount: "permits in the file",
+    shareFailed: "The barcode could not be created. Try again",
+    shareCopy: "Copy link",
+    shareCopied: "Link copied",
+    shareReplace: "Create a new barcode",
+    shareLiveWithoutCode: "A link is already active, but the barcode is saved only on the device that created it. Creating a new one replaces that link.",
+    shareInactive: "This link is not active",
+    settingsTitle: "Settings",
+    settingsReminder: "When the reminder arrives",
+    settingsReminderHint: "A reminder before a permit expires. It applies to every permit, unless one permit has its own time.",
+    settingsDays7: "1 week before",
+    settingsDays14: "2 weeks before",
+    settingsDays30: "1 month before",
+    settingsDays60: "2 months before",
+    settingsSaved: "Saved",
+    settingsSaveFailed: "It was not saved. Try again",
     emailTaken: "This email is already registered",
     emailNotRegistered: "This email is not registered",
     nameInvalid: "Enter a first and last name",

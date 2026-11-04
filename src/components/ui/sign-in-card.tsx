@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, CalendarDays, Eye, EyeOff, FileText, ShieldCheck, UserRound } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { BrandIcon } from "@/components/brand-mark";
 import { useLocale } from "@/components/locale-provider";
 import { dictionary } from "@/i18n/dictionary";
 import { localeLabels, locales, type Locale } from "@/i18n/locale";
@@ -337,6 +338,7 @@ function LanguageSwitch({
 }
 
 export function SignInCard() {
+  const router = useRouter();
   const { locale, setLocale } = useLocale();
   const copy = dictionary[locale];
   const googleCode = useSearchParams().get("google");
@@ -404,11 +406,17 @@ export function SignInCard() {
     fetch("/api/auth/me", { signal: controller.signal })
       .then((response) => response.json())
       .then((result: { user?: { name: string; email: string; needsProfile?: boolean } | null }) => {
-        if (result.user) setSignedIn({ ...result.user, needsProfile: result.user.needsProfile === true });
+        if (!result.user) return;
+        const next = { ...result.user, needsProfile: result.user.needsProfile === true };
+        if (!next.needsProfile) {
+          router.replace("/documents");
+          return;
+        }
+        setSignedIn(next);
       })
       .catch(() => undefined);
     return () => controller.abort();
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (!registering || !isEmail(email)) return;
@@ -460,6 +468,7 @@ export function SignInCard() {
 
     setSubmitting(true);
     const started = Date.now();
+    let entered = false;
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
@@ -479,16 +488,14 @@ export function SignInCard() {
         setSubmitError(copy.signInFailed);
         return;
       }
-      setSignedIn({ name: result.name, email: result.email, needsProfile: false });
-      setPassword("");
-      setCreated(false);
-      setPasswordReset(false);
+      entered = true;
+      router.push("/documents");
     } catch {
       setSubmitError(copy.signInFailed);
     } finally {
       const remaining = 700 - (Date.now() - started);
       if (remaining > 0) await new Promise((resolve) => window.setTimeout(resolve, remaining));
-      setSubmitting(false);
+      if (!entered) setSubmitting(false);
     }
   }
 
@@ -561,15 +568,13 @@ export function SignInCard() {
                 transition={{ delay: 0.6, duration: 0.5 }}
                 className="mb-4"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-blue-200">
-                  <FileText className="h-6 w-6 text-white" />
-                </div>
+                <BrandIcon className="size-14" />
               </motion.div>
               <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7, duration: 0.5 }}
-                className="mb-2 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-center text-3xl font-bold text-transparent"
+                className="mb-2 text-center text-3xl font-semibold tracking-tight text-[#111827]"
               >
                 {copy.brand}
               </motion.h2>
@@ -671,7 +676,10 @@ export function SignInCard() {
               copy={copy}
               initialName={signedIn.name}
               onBusyChange={setResetBusy}
-              onComplete={setSignedIn}
+              onComplete={(user) => {
+                setSignedIn(user);
+                if (!user.needsProfile) router.push("/documents");
+              }}
             />
           ) : signedIn ? (
             <div className="flex flex-1 flex-col items-center justify-center text-center">
@@ -711,6 +719,11 @@ export function SignInCard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
+            <div className="mb-6 flex flex-col items-center gap-2 md:hidden">
+              <BrandIcon className="size-12" />
+              <p className="text-lg font-semibold tracking-tight text-[#111827]">{copy.brand}</p>
+              <p className="text-center text-sm text-gray-500">{copy.brandText}</p>
+            </div>
             <h1 className="mb-1 text-2xl font-bold text-gray-800 md:text-3xl">
               {registering ? copy.createAccount : copy.welcome}
             </h1>

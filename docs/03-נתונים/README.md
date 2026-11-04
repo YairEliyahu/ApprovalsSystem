@@ -5,6 +5,8 @@ PostgreSQL דרך Prisma. שמות המודלים באנגלית, כי ככה ה
 ```mermaid
 erDiagram
   User ||--o{ Document : owns
+  User ||--o{ Folder : groups
+  Folder ||--o{ Document : holds
   User ||--o{ Session : has
   User ||--o{ ShareLink : creates
   User ||--o{ PasswordReset : resets
@@ -40,6 +42,13 @@ erDiagram
 | `normalizedKey` | מפתח S3 של JPEG או PDF שמוכן לתצוגה ולמיזוג |
 | `mimeType` | סוג אחרי נרמול |
 | `pageCount` | כמה עמודים יש במקור |
+| `archivedAt` | מתי האישור יצא מהרשימה הפעילה, בחידוש או בארכיון. ריק כשהוא עדיין הפעיל |
+| `replacedById` | האישור החדש שהחליף אותו |
+| `folderId` | התיקייה שהאישור נמצא בה. ריק כשהוא מחוץ לתיקיות |
+
+## Folder
+
+תיקייה של נהג אחד. השם לתצוגה בלבד. מחיקת התיקייה מוציאה את האישורים החוצה ולא מוחקת אותם.
 
 המצב על המסך מחושב מהתאריך, לא נשמר כשדה:
 
