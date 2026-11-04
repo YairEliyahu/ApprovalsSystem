@@ -548,7 +548,7 @@ export function SignInCard() {
   const document = documents[activeDocument];
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="relative flex w-full flex-1 items-center justify-center p-4">
       <div className="absolute top-4 end-4 z-20">
         <LanguageSwitch locale={locale} onChange={setLocale} label={copy.languageLabel} />
       </div>

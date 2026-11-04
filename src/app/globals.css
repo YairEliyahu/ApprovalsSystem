@@ -66,3 +66,21 @@ body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
 }
+
+html.a11y-text-1 {
+  font-size: 112.5%;
+}
+
+html.a11y-text-2 {
+  font-size: 125%;
+}
+
+html.a11y-contrast body > :not([data-a11y-widget]) {
+  filter: contrast(1.35);
+}
+
+html.a11y-links a {
+  text-decoration: underline;
+  outline: 2px solid #003399;
+  background: #fff4b8;
+}
