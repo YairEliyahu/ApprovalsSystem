@@ -1,6 +1,7 @@
-export type DocumentStatus = "valid" | "expiring" | "expired";
+export type DocumentStatus = "valid" | "expiring" | "expired" | "indefinite";
 
-export function documentStatus(expiresAt: Date, leadDays: number, now = new Date()): DocumentStatus {
+export function documentStatus(expiresAt: Date | null, leadDays: number, now = new Date()): DocumentStatus {
+  if (!expiresAt) return "indefinite";
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
   const expiry = new Date(expiresAt);

@@ -8,7 +8,7 @@ export default async function SharePage() {
   const documents = user
     ? await getPrisma().document.findMany({
         where: { userId: user.id, archivedAt: null },
-        orderBy: [{ expiresAt: "asc" }, { title: "asc" }],
+        orderBy: [{ expiresAt: { sort: "asc", nulls: "last" } }, { title: "asc" }],
         select: { id: true, title: true, expiresAt: true, reminderLeadDays: true },
       })
     : [];
@@ -16,7 +16,7 @@ export default async function SharePage() {
   const permits: SharePermit[] = documents.map((document) => ({
     id: document.id,
     title: document.title,
-    expiresAt: document.expiresAt.toISOString().slice(0, 10),
+    expiresAt: document.expiresAt ? document.expiresAt.toISOString().slice(0, 10) : null,
     status: documentStatus(document.expiresAt, document.reminderLeadDays ?? leadDays),
   }));
   const live = user

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export type DocumentRow = {
   id: string;
   title: string;
-  expiresAt: string;
+  expiresAt: string | null;
   archivedAt: string | null;
   folderId: string | null;
   status: DocumentStatus;
@@ -99,6 +99,7 @@ export function DocumentsBoard({
   const [day, setDay] = useState("");
   const [month, setMonth] = useState("");
   const [year, setYear] = useState("");
+  const [noExpiry, setNoExpiry] = useState(false);
   const [openFolder, setOpenFolder] = useState<string | null>(null);
   const [folderName, setFolderName] = useState("");
   const [folderChoice, setFolderChoice] = useState("");
@@ -122,10 +123,16 @@ export function DocumentsBoard({
     valid: copy.statusValid,
     expiring: copy.statusExpiring,
     expired: copy.statusExpired,
+    indefinite: copy.statusIndefinite,
   };
 
   function formatDate(value: string) {
     return new Date(`${value}T00:00:00Z`).toLocaleDateString(locale, { timeZone: "UTC" });
+  }
+
+  function dateLabel(document: DocumentRow) {
+    if (!document.expiresAt) return copy.statusIndefinite;
+    return `${copy.expiresLabel} ${formatDate(document.expiresAt)}`;
   }
 
   function openNew() {
@@ -134,6 +141,7 @@ export function DocumentsBoard({
     setDay("");
     setMonth("");
     setYear("");
+    setNoExpiry(false);
     setFolderChoice(openFolder ?? "");
     setFile(null);
     setUploadedId(null);
@@ -147,6 +155,7 @@ export function DocumentsBoard({
     setDay("");
     setMonth("");
     setYear("");
+    setNoExpiry(!document.expiresAt);
     setFolderChoice(document.folderId ?? "");
     setFile(null);
     setUploadedId(null);
@@ -262,7 +271,7 @@ export function DocumentsBoard({
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    if (!title.trim() || !expiresAt || (!file && !uploadedId)) {
+    if (!title.trim() || (!noExpiry && !expiresAt) || (!file && !uploadedId)) {
       setError(copy.documentInvalid);
       return;
     }
@@ -304,7 +313,7 @@ export function DocumentsBoard({
         body: JSON.stringify({
           documentId,
           title,
-          expiresAt,
+          expiresAt: noExpiry ? null : expiresAt,
           fileName: file?.name ?? "permit",
           contentType: file?.type ?? "",
           replacesDocumentId: replaces?.id,
@@ -380,7 +389,7 @@ export function DocumentsBoard({
                   key={document.id}
                   document={document}
                   folders={folders}
-                  dateLabel={`${copy.expiresLabel} ${formatDate(document.expiresAt)}`}
+                  dateLabel={dateLabel(document)}
                   statusLabel={statusLabel[document.status]}
                   viewLabel={copy.documentView}
                   archiveLabel={copy.documentArchive}
@@ -405,7 +414,7 @@ export function DocumentsBoard({
                   <DocumentCard
                     key={document.id}
                     document={document}
-                    dateLabel={`${copy.expiresLabel} ${formatDate(document.expiresAt)}`}
+                    dateLabel={dateLabel(document)}
                     statusLabel={statusLabel[document.status]}
                     viewLabel={copy.documentView}
                     deleteLabel={copy.documentDelete}
@@ -521,6 +530,16 @@ export function DocumentsBoard({
               className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-gray-800 outline-none focus:border-indigo-400"
             />
           </label>
+          <label className="mt-4 flex items-center gap-2 text-sm font-medium text-gray-700">
+            <input
+              type="checkbox"
+              checked={noExpiry}
+              onChange={(event) => setNoExpiry(event.target.checked)}
+              className="size-4 accent-indigo-600"
+            />
+            {copy.documentNoExpiry}
+          </label>
+          {noExpiry ? null : (
           <fieldset className="mt-4">
             <legend className="text-sm font-medium text-gray-700">{copy.documentExpiresLabel}</legend>
             <div dir="ltr" className="mt-2 grid grid-cols-3 gap-2">
@@ -595,6 +614,7 @@ export function DocumentsBoard({
             </div>
             <p className="mt-2 text-xs text-gray-500">{copy.documentExpiresFuture}</p>
           </fieldset>
+          )}
           {folders.length > 0 ? (
             <label className="mt-4 block text-sm font-medium text-gray-700">
               {copy.folderMove}
@@ -813,6 +833,7 @@ function DocumentCard({
             document.status === "valid" && "bg-emerald-50 text-emerald-700",
             document.status === "expiring" && "bg-amber-50 text-amber-700",
             document.status === "expired" && "bg-rose-50 text-rose-700",
+            document.status === "indefinite" && "bg-slate-100 text-slate-600",
           )}
         >
           {statusLabel}

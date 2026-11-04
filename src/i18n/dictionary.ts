@@ -59,6 +59,7 @@ export type SignInCopy = {
   documentTitleLabel: string;
   documentTitlePlaceholder: string;
   documentExpiresLabel: string;
+  documentNoExpiry: string;
   documentExpiresFuture: string;
   documentDay: string;
   documentMonth: string;
@@ -99,6 +100,7 @@ export type SignInCopy = {
   folderPermits: string;
   folderInvalid: string;
   statusExpired: string;
+  statusIndefinite: string;
   shareTitle: string;
   shareLead: string;
   shareEmpty: string;
@@ -224,6 +226,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentTitleLabel: "שם האישור",
     documentTitlePlaceholder: "למשל רישיון נהיגה",
     documentExpiresLabel: "תאריך תוקף",
+    documentNoExpiry: "למסמך הזה אין תוקף",
     documentExpiresFuture: "התוקף חייב להיות אחרי היום, לפי שעון ישראל",
     documentDay: "יום",
     documentMonth: "חודש",
@@ -237,7 +240,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentSave: "שמירה",
     documentUploading: "מעלה...",
     documentUploadFailed: "ההעלאה לא הושלמה. נסה שוב",
-    documentInvalid: "יש למלא שם, תאריך תוקף וקובץ נתמך",
+    documentInvalid: "יש למלא שם וקובץ נתמך. אם יש תוקף, יש לבחור תאריך עתידי",
     documentRenew: "חידוש",
     documentView: "צפייה",
     documentDelete: "מחיקה",
@@ -264,6 +267,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     folderPermits: "אישורים",
     folderInvalid: "שם התיקייה צריך לפחות שתי אותיות",
     statusExpired: "פג תוקף",
+    statusIndefinite: "ללא תוקף",
     shareTitle: "יצירת ברקוד",
     shareLead: "בוחרים אילו אישורים נכנסים לברקוד. סריקה פותחת PDF אחד עם מה שנבחר.",
     shareEmpty: "אין עדיין אישורים פעילים. אחרי הוספת אישור אפשר ליצור ברקוד.",
@@ -387,6 +391,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentTitleLabel: "اسم التصريح",
     documentTitlePlaceholder: "مثلاً رخصة القيادة",
     documentExpiresLabel: "تاريخ الصلاحية",
+    documentNoExpiry: "لا صلاحية لهذا المستند",
     documentExpiresFuture: "يجب أن يكون تاريخ الصلاحية بعد اليوم، بتوقيت إسرائيل",
     documentDay: "يوم",
     documentMonth: "شهر",
@@ -400,7 +405,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentSave: "حفظ",
     documentUploading: "جارٍ الرفع...",
     documentUploadFailed: "لم يكتمل الرفع. حاول مرة أخرى",
-    documentInvalid: "أدخل الاسم وتاريخ الصلاحية وملفاً مدعوماً",
+    documentInvalid: "أدخل الاسم وملفاً مدعوماً. إذا كان هناك تاريخ صلاحية، اختر تاريخاً مستقبلياً",
     documentRenew: "تجديد",
     documentView: "عرض",
     documentDelete: "حذف",
@@ -427,6 +432,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     folderPermits: "تصاريح",
     folderInvalid: "اسم المجلد يحتاج حرفين على الأقل",
     statusExpired: "منتهي",
+    statusIndefinite: "بدون صلاحية",
     shareTitle: "إنشاء باركود",
     shareLead: "اختر التصاريح التي تدخل في الباركود. المسح يفتح ملف PDF واحداً بما اخترته.",
     shareEmpty: "لا توجد تصاريح نشطة بعد. بعد إضافة تصريح يمكن إنشاء باركود.",
@@ -550,6 +556,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentTitleLabel: "Permit name",
     documentTitlePlaceholder: "For example, driving licence",
     documentExpiresLabel: "Expiry date",
+    documentNoExpiry: "This document has no expiry",
     documentExpiresFuture: "The expiry must be after today, in Israel time",
     documentDay: "Day",
     documentMonth: "Month",
@@ -563,7 +570,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentSave: "Save",
     documentUploading: "Uploading...",
     documentUploadFailed: "The upload did not finish. Try again",
-    documentInvalid: "Enter a name, an expiry date, and a supported file",
+    documentInvalid: "Enter a name and a supported file. If the document expires, choose a future date",
     documentRenew: "Renew",
     documentView: "View",
     documentDelete: "Delete",
@@ -590,6 +597,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     folderPermits: "permits",
     folderInvalid: "A folder name needs at least two characters",
     statusExpired: "Expired",
+    statusIndefinite: "No expiry",
     shareTitle: "Create barcode",
     shareLead: "Choose which permits go into the barcode. Scanning it opens one PDF with that selection.",
     shareEmpty: "There are no active permits yet. After you add one, you can create a barcode.",

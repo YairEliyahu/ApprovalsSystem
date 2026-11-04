@@ -35,6 +35,7 @@ export async function sendDueReminders(now = new Date()) {
 
   let sent = 0;
   for (const document of documents) {
+    if (!document.expiresAt) continue;
     const expiry = document.expiresAt.toISOString().slice(0, 10);
     const lead = document.user.defaultReminderLeadDays;
     const opens = addDays(expiry, -lead);

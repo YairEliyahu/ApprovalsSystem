@@ -8,7 +8,7 @@ export default async function DocumentsPage() {
   const documents = user
     ? await getPrisma().document.findMany({
         where: { userId: user.id },
-        orderBy: [{ archivedAt: "desc" }, { expiresAt: "asc" }],
+        orderBy: [{ archivedAt: "desc" }, { expiresAt: { sort: "asc", nulls: "last" } }],
       })
     : [];
   const folders: FolderRow[] = user
@@ -22,7 +22,7 @@ export default async function DocumentsPage() {
   const rows: DocumentRow[] = documents.map((document) => ({
     id: document.id,
     title: document.title,
-    expiresAt: document.expiresAt.toISOString().slice(0, 10),
+    expiresAt: document.expiresAt ? document.expiresAt.toISOString().slice(0, 10) : null,
     archivedAt: document.archivedAt ? document.archivedAt.toISOString() : null,
     folderId: document.folderId,
     status: documentStatus(document.expiresAt, document.reminderLeadDays ?? leadDays),

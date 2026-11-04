@@ -26,7 +26,7 @@ export async function createBundleShare(userId: string, minutes: number, documen
 
   const documents = await prisma.document.findMany({
     where: { userId, archivedAt: null, id: { in: documentIds } },
-    orderBy: [{ expiresAt: "asc" }, { title: "asc" }],
+    orderBy: [{ expiresAt: { sort: "asc", nulls: "last" } }, { title: "asc" }],
   });
   if (documents.length === 0) return { ok: false as const, code: "empty" as const };
 

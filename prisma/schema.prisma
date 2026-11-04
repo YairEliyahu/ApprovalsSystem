@@ -77,7 +77,8 @@ model Document {
   folder           Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
   title            String
   issuedAt         DateTime?
-  expiresAt        DateTime
+  /// ריק כשאין למסמך תאריך תוקף.
+  expiresAt        DateTime?
   reminderLeadDays Int?
   originalKey      String
   normalizedKey    String

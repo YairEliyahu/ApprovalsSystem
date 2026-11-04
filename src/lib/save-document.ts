@@ -36,7 +36,7 @@ export async function finishDocumentUpload(input: {
   userId: string;
   documentId: string;
   title: string;
-  expiresAt: Date;
+  expiresAt: Date | null;
   kind: UploadKind;
   replacesDocumentId?: string;
   folderId?: string | null;

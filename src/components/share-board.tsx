@@ -9,7 +9,7 @@ import type { DocumentStatus } from "@/lib/document-status";
 export type SharePermit = {
   id: string;
   title: string;
-  expiresAt: string;
+  expiresAt: string | null;
   status: DocumentStatus;
 };
 
@@ -166,11 +166,13 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
     valid: copy.statusValid,
     expiring: copy.statusExpiring,
     expired: copy.statusExpired,
+    indefinite: copy.statusIndefinite,
   };
   const statusColor = {
     valid: "text-emerald-600",
     expiring: "text-amber-600",
     expired: "text-rose-600",
+    indefinite: "text-slate-500",
   };
 
   return (
@@ -217,9 +219,15 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-gray-800">{permit.title}</span>
                       <span className="block text-xs text-gray-500">
-                        {copy.expiresLabel}{" "}
-                        {new Date(`${permit.expiresAt}T00:00:00Z`).toLocaleDateString(locale, { timeZone: "UTC" })}
-                        <span className={statusColor[permit.status]}> · {statusLabel[permit.status]}</span>
+                        {permit.expiresAt ? (
+                          <>
+                            {copy.expiresLabel}{" "}
+                            {new Date(`${permit.expiresAt}T00:00:00Z`).toLocaleDateString(locale, { timeZone: "UTC" })}
+                            <span className={statusColor[permit.status]}> · {statusLabel[permit.status]}</span>
+                          </>
+                        ) : (
+                          <span className={statusColor.indefinite}>{copy.statusIndefinite}</span>
+                        )}
                       </span>
                     </span>
                   </label>

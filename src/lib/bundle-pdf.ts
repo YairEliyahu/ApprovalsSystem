@@ -5,7 +5,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf
 
 export type BundleSource = {
   title: string;
-  expiresAt: Date;
+  expiresAt: Date | null;
   mimeType: string;
   bytes: Buffer;
 };
@@ -60,7 +60,8 @@ function clip(text: string, max: number) {
   return `${chars.slice(0, max - 1).join("")}…`;
 }
 
-function expiryLabel(date: Date) {
+function expiryLabel(date: Date | null) {
+  if (!date) return "ללא תוקף";
   const day = String(date.getUTCDate()).padStart(2, "0");
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   return `${day}.${month}.${date.getUTCFullYear()}`;
