@@ -3,7 +3,6 @@ import { Cairo, Heebo, Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import Script from "next/script";
 import { AccessibilityWidget } from "@/components/a11y/AccessibilityWidget";
-import { HomeScreenPrompt } from "@/components/home-screen-prompt";
 import { InstallServiceWorker } from "@/components/install-service-worker";
 import { LocaleProvider } from "@/components/locale-provider";
 import { dictionary } from "@/i18n/dictionary";
@@ -65,7 +64,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LocaleProvider locale={locale}>
           {children}
           <InstallServiceWorker />
-          <HomeScreenPrompt />
           <AccessibilityWidget />
         </LocaleProvider>
       </body>
