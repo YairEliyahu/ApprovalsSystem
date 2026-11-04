@@ -112,6 +112,10 @@ export type SignInCopy = {
   shareMinutes15: string;
   shareMinutes60: string;
   shareDay: string;
+  shareWhileValid: string;
+  shareWhileHint: string;
+  shareWhileOpen: string;
+  shareNoneCurrent: string;
   shareCreate: string;
   shareCreating: string;
   shareRevoke: string;
@@ -279,6 +283,10 @@ export const dictionary: Record<Locale, SignInCopy> = {
     shareMinutes15: "15 דקות",
     shareMinutes60: "שעה",
     shareDay: "יממה",
+    shareWhileValid: "כל עוד בתוקף",
+    shareWhileHint: "הברקוד נשאר פתוח, והסריקה מציגה רק אישורים שעדיין בתוקף. אישור שחודש נשאר באותו ברקוד.",
+    shareWhileOpen: "הברקוד פתוח כל עוד יש אישור בתוקף ממה שנבחר",
+    shareNoneCurrent: "אין בין האישורים שסומנו אישור שעדיין בתוקף",
     shareCreate: "יצירת ברקוד",
     shareCreating: "מכין את ה-PDF...",
     shareRevoke: "ביטול הקישור",
@@ -444,6 +452,10 @@ export const dictionary: Record<Locale, SignInCopy> = {
     shareMinutes15: "15 دقيقة",
     shareMinutes60: "ساعة",
     shareDay: "يوم",
+    shareWhileValid: "ما دام سارياً",
+    shareWhileHint: "يبقى الرمز مفتوحاً، ويعرض المسح فقط التصاريح التي ما زالت سارية. التصريح المجدَّد يبقى على الرمز نفسه.",
+    shareWhileOpen: "الرمز مفتوح ما دام بين التصاريح المختارة تصريح سارٍ",
+    shareNoneCurrent: "لا يوجد بين التصاريح المحددة تصريح ما زال سارياً",
     shareCreate: "إنشاء باركود",
     shareCreating: "جارٍ تجهيز PDF...",
     shareRevoke: "إلغاء الرابط",
@@ -609,6 +621,10 @@ export const dictionary: Record<Locale, SignInCopy> = {
     shareMinutes15: "15 minutes",
     shareMinutes60: "1 hour",
     shareDay: "24 hours",
+    shareWhileValid: "While valid",
+    shareWhileHint: "The barcode stays open, and a scan shows only permits that are still valid. A renewed permit stays on the same barcode.",
+    shareWhileOpen: "The barcode stays open while a selected permit is still valid",
+    shareNoneCurrent: "None of the selected permits are still valid",
     shareCreate: "Create barcode",
     shareCreating: "Preparing the PDF...",
     shareRevoke: "Cancel link",

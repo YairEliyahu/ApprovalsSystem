@@ -11,18 +11,26 @@ export async function POST(request: Request) {
   if (!storageConfigured()) return Response.json({ code: "storage" }, { status: 503 });
 
   const body = await request.json().catch(() => null);
+  const followsPermits = body?.followsPermits === true;
   const minutes = shareMinutes(body?.minutes);
   const documentIds = shareDocumentIds(body?.documentIds);
-  if (!minutes || !documentIds) return Response.json({ code: "invalid" }, { status: 400 });
+  if (!documentIds || (followsPermits && minutes != null) || (!followsPermits && minutes == null)) {
+    return Response.json({ code: "invalid" }, { status: 400 });
+  }
 
   try {
-    const result = await createBundleShare(user.id, minutes, documentIds);
-    if (!result.ok) return Response.json({ code: result.code }, { status: result.code === "empty" ? 400 : 401 });
+    const result = await createBundleShare(
+      user.id,
+      documentIds,
+      minutes == null ? { followsPermits: true } : { minutes },
+    );
+    if (!result.ok) return Response.json({ code: result.code }, { status: result.code === "auth" ? 401 : 400 });
     return Response.json({
       id: result.id,
       url: result.url,
       svg: result.svg,
       expiresAt: result.expiresAt,
+      followsPermits: result.followsPermits,
       count: result.count,
     });
   } catch {

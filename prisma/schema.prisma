@@ -101,16 +101,18 @@ model Document {
   @@index([folderId])
 }
 
-/// קישור זמני. הטוקן שבכתובת נשמר רק כ-hash.
+/// קישור לברקוד. הטוקן שבכתובת נשמר רק כ-hash.
+/// כש-followsPermits דלוק אין שעת סיום: הקישור חי כל עוד נשאר אישור בתוקף.
 model ShareLink {
-  id        String    @id @default(cuid())
-  userId    String
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tokenHash String    @unique
-  expiresAt DateTime
-  revokedAt DateTime?
-  bundleKey String?
-  createdAt DateTime  @default(now())
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash      String    @unique
+  expiresAt      DateTime?
+  followsPermits Boolean   @default(false)
+  revokedAt      DateTime?
+  bundleKey      String?
+  createdAt      DateTime  @default(now())
 
   items ShareItem[]
   views ShareView[]

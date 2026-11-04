@@ -1,6 +1,7 @@
 import { ShareBoard, type SharePermit } from "@/components/share-board";
 import { documentStatus } from "@/lib/document-status";
 import { getPrisma } from "@/lib/prisma";
+import { findLiveShareId } from "@/lib/share";
 import { currentUser } from "@/lib/session";
 
 export default async function SharePage() {
@@ -19,13 +20,7 @@ export default async function SharePage() {
     expiresAt: document.expiresAt ? document.expiresAt.toISOString().slice(0, 10) : null,
     status: documentStatus(document.expiresAt, document.reminderLeadDays ?? leadDays),
   }));
-  const live = user
-    ? await getPrisma().shareLink.findFirst({
-        where: { userId: user.id, revokedAt: null, expiresAt: { gt: new Date() }, bundleKey: { not: null } },
-        orderBy: { createdAt: "desc" },
-        select: { id: true },
-      })
-    : null;
+  const liveId = user ? await findLiveShareId(user.id) : null;
 
-  return <ShareBoard permits={permits} liveId={live?.id ?? null} />;
+  return <ShareBoard permits={permits} liveId={liveId} />;
 }

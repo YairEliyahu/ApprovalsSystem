@@ -2,19 +2,18 @@ import { cookies } from "next/headers";
 import { dictionary } from "@/i18n/dictionary";
 import { direction, localeCookieName, parseLocale } from "@/i18n/locale";
 import { getPrisma } from "@/lib/prisma";
-import { liveBundleShare } from "@/lib/share";
-import { readObject } from "@/lib/storage";
+import { openSharePdf } from "@/lib/share";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const share = await liveBundleShare(token);
-  if (!share) return inactivePage();
 
   try {
-    const bytes = await readObject(share.bundleKey!);
+    const share = await openSharePdf(token);
+    if (!share) return inactivePage();
+    const bytes = share.bytes;
     await getPrisma()
       .shareView.create({ data: { shareLinkId: share.id, action: "DOWNLOAD_BUNDLE" } })
       .catch(() => undefined);

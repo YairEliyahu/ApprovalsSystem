@@ -40,7 +40,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "מה השירות",
           paragraphs: [
-            "ApproveFlow הוא ארנק דיגיטלי לאישורים. הנהג מעלה את האישורים שלו, שומר תאריך תוקף, ומפיק ברקוד זמני שפותח מסמך PDF של האישורים שבחר.",
+            "ApproveFlow הוא ארנק דיגיטלי לאישורים. הנהג מעלה את האישורים שלו, שומר תאריך תוקף, ומפיק ברקוד שפותח מסמך PDF של האישורים שבחר.",
             "השירות נבנה ומופעל על ידי יאיר אליהו באמצעות yetech.dev. השימוש במערכת מהווה הסכמה לתנאים אלה.",
           ],
         },
@@ -62,8 +62,8 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "הברקוד",
           paragraphs: [
-            "הברקוד מוביל לקישור זמני. הקישור נשמר אצלנו רק כגיבוב, ופג לפי משך הזמן שנבחר. יצירת ברקוד חדש מבטלת קישור קודם שעדיין פתוח.",
-            "מי שפותח את הקישור רואה את ה־PDF של האישורים שנבחרו. אין לשתף קישור עם מי שלא אמור לראות את המסמכים. ביטול הקישור או מחיקת אישור שמכוסה בו מפסיקים את הגישה.",
+            "הברקוד מוביל לקישור. אפשר לבחור משך קצר, או להשאיר את הקישור פתוח כל עוד יש בין האישורים שנבחרו אישור שעדיין בתוקף. במצב הזה הסריקה מציגה רק אישורים שבתוקף, ואישור שחודש נשאר באותו ברקוד. הקישור נשמר אצלנו רק כגיבוב. יצירת ברקוד חדש מבטלת קישור קודם שעדיין פתוח.",
+            "מי שפותח את הקישור רואה PDF של האישורים. אין לשתף קישור עם מי שלא אמור לראות את המסמכים. ביטול הקישור מפסיק את הגישה. בקישור קצר, מחיקה או העברה לארכיון של אישור שמכוסה בו מפסיקה את הקישור. בקישור לפי תוקף, אישור שנמחק או הועבר לארכיון יוצא מהקובץ, והקישור נשאר כל עוד נשאר אישור בתוקף.",
           ],
         },
         {
@@ -133,7 +133,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "כמה זמן זה נשמר",
           paragraphs: [
-            "אישור נשמר עד שהמשתמש מוחק אותו. אישור בארכיון נשמר עד למחיקה. קישור ברקוד מפסיק לעבוד כשהזמן נגמר, כשנוצר קישור חדש, או כשהמשתמש מבטל אותו.",
+            "אישור נשמר עד שהמשתמש מוחק אותו. אישור בארכיון נשמר עד למחיקה. קישור ברקוד מפסיק לעבוד כשהזמן שנבחר נגמר, כשאין עוד אישור בתוקף מבין מה שנבחר, כשנוצר קישור חדש, או כשהמשתמש מבטל אותו.",
             "אפשר לבקש מחיקה של החשבון ושל הקבצים דרך " + contact + ". נמחק את מה שאפשר למחוק, ונשמור רק מה שהדין מחייב.",
           ],
         },
@@ -186,7 +186,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "ما الخدمة",
           paragraphs: [
-            "ApproveFlow محفظة رقمية للتصاريح. يرفع السائق تصاريحه، ويحفظ تاريخ الانتهاء، وينشئ رمزاً مؤقتاً يفتح ملف PDF بالتصاريح التي اختارها.",
+            "ApproveFlow محفظة رقمية للتصاريح. يرفع السائق تصاريحه، ويحفظ تاريخ الانتهاء، وينشئ رمزاً يفتح ملف PDF بالتصاريح التي اختارها.",
             "الخدمة من بناء وتشغيل يائير إلياهو عبر yetech.dev. استخدام النظام موافقة على هذه الشروط.",
           ],
         },
@@ -208,8 +208,8 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "الرمز",
           paragraphs: [
-            "الرمز يفتح رابطاً مؤقتاً. نحتفظ ببصمة الرابط فقط، وينتهي حسب المدة المختارة. إنشاء رمز جديد يلغي الرابط السابق الذي ما زال مفتوحاً.",
-            "من يفتح الرابط يرى PDF التصاريح المختارة. لا تشارك الرابط مع من لا يجب أن يرى المستندات. إلغاء الرابط أو حذف تصريح مشمول فيه يوقف الوصول.",
+            "الرمز يفتح رابطاً. يمكن اختيار مدة قصيرة، أو إبقاء الرابط مفتوحاً ما دام بين التصاريح المختارة تصريح ما زال سارياً. في هذا الوضع يعرض المسح التصاريح السارية فقط، والتصريح المجدَّد يبقى على الرمز نفسه. نحتفظ ببصمة الرابط فقط. إنشاء رمز جديد يلغي الرابط السابق الذي ما زال مفتوحاً.",
+            "من يفتح الرابط يرى PDF التصاريح. لا تشارك الرابط مع من لا يجب أن يرى المستندات. إلغاء الرابط يوقف الوصول. في الرابط القصير، حذف تصريح مشمول أو نقله إلى الأرشيف يوقف الرابط. في الرابط حسب الصلاحية يخرج التصريح المحذوف أو المؤرشف من الملف، ويبقى الرابط ما دام هناك تصريح سارٍ.",
           ],
         },
         {
@@ -275,7 +275,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "مدة الاحتفاظ",
           paragraphs: [
-            "يبقى التصريح إلى أن يحذفه المستخدم. يبقى تصريح الأرشيف إلى حين الحذف. يتوقف رابط الرمز عند انتهاء المدة أو عند إنشاء رابط جديد أو عند إلغائه.",
+            "يبقى التصريح إلى أن يحذفه المستخدم. يبقى تصريح الأرشيف إلى حين الحذف. يتوقف رابط الرمز عند انتهاء المدة المختارة، أو عندما لا يبقى تصريح سارٍ من بين ما اختير، أو عند إنشاء رابط جديد، أو عند إلغائه.",
             "يمكن طلب حذف الحساب والملفات عبر " + contact + ". نحذف ما يمكن حذفه، ونبقي فقط ما يوجبه القانون.",
           ],
         },
@@ -326,7 +326,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "The service",
           paragraphs: [
-            "ApproveFlow is a digital wallet for permits. A driver uploads permits, stores an expiry date, and creates a temporary barcode that opens one PDF of the permits they chose.",
+            "ApproveFlow is a digital wallet for permits. A driver uploads permits, stores an expiry date, and creates a barcode that opens one PDF of the permits they chose.",
             "The service is built and operated by Yair Eliyahu through yetech.dev. Using the system means you accept these terms.",
           ],
         },
@@ -348,8 +348,8 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "The barcode",
           paragraphs: [
-            "The barcode opens a temporary link. We store only a hash of the link, and it expires after the chosen duration. Creating a new barcode revokes an earlier link that is still open.",
-            "Whoever opens the link sees the PDF of the selected permits. Do not share a link with anyone who should not see the documents. Revoking the link, or deleting a permit it includes, stops that access.",
+            "The barcode opens a link. A short duration can be chosen, or the link can stay open while a selected permit is still valid. In that mode a scan shows only permits that are still valid, and a renewed permit stays on the same barcode. We store only a hash of the link. Creating a new barcode revokes an earlier link that is still open.",
+            "Whoever opens the link sees a PDF of the permits. Do not share a link with anyone who should not see the documents. Revoking the link stops that access. On a short link, deleting or archiving a permit it includes stops the link. On a link that follows validity, a deleted or archived permit leaves the file, and the link stays while a permit is still valid.",
           ],
         },
         {
@@ -419,7 +419,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "How long it is kept",
           paragraphs: [
-            "A permit stays until the user deletes it. An archived permit stays until it is deleted. A barcode link stops working when its time ends, when a new link is created, or when the user revokes it.",
+            "A permit stays until the user deletes it. An archived permit stays until it is deleted. A barcode link stops working when the chosen time ends, when none of the selected permits are still valid, when a new link is created, or when the user revokes it.",
             "You can ask for the account and the files to be deleted through " + contact + ". We delete what can be deleted, and keep only what the law requires.",
           ],
         },

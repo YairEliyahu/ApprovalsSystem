@@ -14,31 +14,46 @@ export type SharePermit = {
 };
 
 const storageKey = "approvals-share";
-const choices = [15, 60, 1440] as const;
+const choices = ["permits", 15, 60, 1440] as const;
+type ShareDuration = (typeof choices)[number];
 
 type StoredShare = {
   id: string;
   url: string;
   svg: string;
-  expiresAt: string;
+  expiresAt: string | null;
+  followsPermits: boolean;
   count: number;
 };
 
 function readStored() {
   try {
-    const raw = sessionStorage.getItem(storageKey);
+    const saved = localStorage.getItem(storageKey);
+    const raw = saved ?? sessionStorage.getItem(storageKey);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredShare;
-    if (!parsed?.id || !parsed.url || !parsed.svg || !parsed.expiresAt) return null;
-    return parsed;
+    if (!parsed?.id || !parsed.url || !parsed.svg) return null;
+    const followsPermits = parsed.followsPermits === true;
+    if (!followsPermits && (!parsed.expiresAt || new Date(parsed.expiresAt).getTime() <= Date.now())) return null;
+    const next = { ...parsed, followsPermits, expiresAt: followsPermits ? null : parsed.expiresAt };
+    if (!saved) {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      sessionStorage.removeItem(storageKey);
+    }
+    return next;
   } catch {
     return null;
   }
 }
 
 function writeStored(next: StoredShare | null) {
-  if (next) sessionStorage.setItem(storageKey, JSON.stringify(next));
-  else sessionStorage.removeItem(storageKey);
+  try {
+    if (next) localStorage.setItem(storageKey, JSON.stringify(next));
+    else localStorage.removeItem(storageKey);
+    sessionStorage.removeItem(storageKey);
+  } catch {
+    return;
+  }
 }
 
 export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId: string | null }) {
@@ -47,7 +62,7 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
   const router = useRouter();
   const [share, setShare] = useState<StoredShare | null>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const [minutes, setMinutes] = useState<(typeof choices)[number]>(60);
+  const [minutes, setMinutes] = useState<ShareDuration>("permits");
   const [selected, setSelected] = useState<string[]>(() => permits.map((permit) => permit.id));
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -105,18 +120,21 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
       const response = await fetch("/api/shares", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ minutes, documentIds: selected }),
+        body: JSON.stringify(
+          minutes === "permits" ? { followsPermits: true, documentIds: selected } : { minutes, documentIds: selected },
+        ),
       });
       const body = await response.json().catch(() => null);
       if (!response.ok || !body?.id || !body?.url || !body?.svg) {
-        setError(copy.shareFailed);
+        setError(body?.code === "expired" ? copy.shareNoneCurrent : copy.shareFailed);
         return;
       }
       const next = {
         id: body.id,
         url: body.url,
         svg: body.svg,
-        expiresAt: body.expiresAt,
+        expiresAt: typeof body.expiresAt === "string" ? body.expiresAt : null,
+        followsPermits: body.followsPermits === true,
         count: body.count,
       };
       writeStored(next);
@@ -154,14 +172,16 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
     setCopied(true);
   }
 
-  const labels = {
+  const labels: Record<ShareDuration, string> = {
+    permits: copy.shareWhileValid,
     15: copy.shareMinutes15,
     60: copy.shareMinutes60,
     1440: copy.shareDay,
   };
-  const until = share
-    ? new Date(share.expiresAt).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" })
-    : "";
+  const until =
+    share?.expiresAt && !share.followsPermits
+      ? new Date(share.expiresAt).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" })
+      : "";
   const statusLabel = {
     valid: copy.statusValid,
     expiring: copy.statusExpiring,
@@ -235,7 +255,7 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
               ))}
             </ul>
             <p className="mt-5 text-center text-sm font-medium text-gray-700">{copy.shareDuration}</p>
-            <div className="mt-3 grid grid-cols-3 gap-1 rounded-2xl bg-indigo-50 p-1">
+            <div className="mt-3 grid grid-cols-2 gap-1 rounded-2xl bg-indigo-50 p-1">
               {choices.map((choice) => (
                 <button
                   key={choice}
@@ -251,6 +271,7 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
                 </button>
               ))}
             </div>
+            {minutes === "permits" ? <p className="mt-3 text-center text-xs leading-5 text-gray-500">{copy.shareWhileHint}</p> : null}
           </fieldset>
         ) : null}
 
@@ -265,9 +286,7 @@ export function ShareBoard({ permits, liveId }: { permits: SharePermit[]; liveId
 
         {share && !busy ? (
           <div className="mt-6">
-            <p className="text-sm text-gray-600">
-              {copy.shareUntil} {until}
-            </p>
+            <p className="text-sm text-gray-600">{share.followsPermits ? copy.shareWhileOpen : `${copy.shareUntil} ${until}`}</p>
             <div className="mt-5 flex flex-col gap-2">
               <button
                 type="button"
