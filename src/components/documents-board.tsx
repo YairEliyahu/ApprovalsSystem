@@ -22,6 +22,7 @@ export type DocumentRow = {
 export type FolderRow = {
   id: string;
   name: string;
+  hasCode: boolean;
 };
 
 const photoAccept = "image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif";
@@ -92,7 +93,7 @@ export function DocumentsBoard({
   const expiryYears = Array.from({ length: today.year + 20 - firstExpiryYear + 1 }, (_, index) => String(firstExpiryYear + index));
   const copy = dictionary[locale];
   const router = useRouter();
-  const [dialog, setDialog] = useState<null | "folder" | "upload" | "delete" | "archive">(null);
+  const [dialog, setDialog] = useState<null | "folder" | "rename" | "deleteFolder" | "upload" | "delete" | "archive" | "restore">(null);
   const [targetId, setTargetId] = useState<string | null>(null);
   const [replaces, setReplaces] = useState<DocumentRow | null>(null);
   const [title, setTitle] = useState("");
@@ -113,6 +114,13 @@ export function DocumentsBoard({
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
+  const codeFrame = useRef<HTMLDivElement>(null);
+  const [folderCode, setFolderCode] = useState<{ url: string; svg: string; count: number } | null>(null);
+  const [codeCopied, setCodeCopied] = useState(false);
+  const [knownCode, setKnownCode] = useState<Record<string, boolean>>({});
+  const [menuId, setMenuId] = useState<string | null>(null);
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const menuFrame = useRef<HTMLDivElement>(null);
 
   const shown =
     openFolder === "loose"
@@ -190,6 +198,131 @@ export function DocumentsBoard({
     router.refresh();
   }
 
+  async function renameFolder(event: React.FormEvent) {
+    event.preventDefault();
+    if (!pickedId) return;
+    if (folderName.trim().length < 2) {
+      setFolderError(copy.folderInvalid);
+      return;
+    }
+    setBusy(true);
+    setFolderError("");
+    const response = await fetch(`/api/folders/${pickedId}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: folderName }),
+    });
+    setBusy(false);
+    if (!response.ok) {
+      setFolderError(copy.folderRenameFailed);
+      return;
+    }
+    setDialog(null);
+    setToast(copy.folderRenamed);
+    router.refresh();
+  }
+
+  async function confirmDeleteFolder() {
+    if (!pickedId || busy) return;
+    setBusy(true);
+    setError("");
+    const response = await fetch(`/api/folders/${pickedId}`, { method: "DELETE" });
+    setBusy(false);
+    if (!response.ok) {
+      setError(response.status === 409 ? copy.folderNotEmpty : copy.folderDeleteFailed);
+      return;
+    }
+    setDialog(null);
+    setOpenFolder(null);
+    setFolderCode(null);
+    setPickedId(null);
+    setToast(copy.folderDeleted);
+    router.refresh();
+  }
+
+  function askRenameFolder(folder: FolderRow) {
+    setMenuId(null);
+    setPickedId(folder.id);
+    setFolderName(folder.name);
+    setFolderError("");
+    setDialog("rename");
+  }
+
+  function askDeleteFolder(folder: FolderRow) {
+    setMenuId(null);
+    const occupied =
+      active.some((item) => item.folderId === folder.id) || history.some((item) => item.folderId === folder.id);
+    if (occupied) {
+      setToast(copy.folderNotEmpty);
+      return;
+    }
+    setPickedId(folder.id);
+    setError("");
+    setDialog("deleteFolder");
+  }
+
+  async function showFolderCode(folderId: string) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    setCodeCopied(false);
+    try {
+      const response = await fetch(`/api/folders/${folderId}/share`, { method: "POST" });
+      const body = await response.json().catch(() => null);
+      if (!response.ok || typeof body?.url !== "string" || typeof body?.svg !== "string") {
+        setError(copy.folderCodeFailed);
+        return;
+      }
+      setOpenFolder(folderId);
+      setFolderCode({ url: body.url, svg: body.svg, count: typeof body.count === "number" ? body.count : 0 });
+      setKnownCode((current) => ({ ...current, [folderId]: true }));
+      router.refresh();
+    } catch {
+      setError(copy.folderCodeFailed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeFolderCode() {
+    if (!currentFolder || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/folders/${currentFolder.id}/share`, { method: "DELETE" });
+      if (!response.ok) {
+        setError(copy.folderCodeFailed);
+        return;
+      }
+      setFolderCode(null);
+      setKnownCode((current) => ({ ...current, [currentFolder.id]: false }));
+      setToast(copy.folderCodeRevoked);
+      router.refresh();
+    } catch {
+      setError(copy.folderCodeFailed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!menuId) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuId(null);
+    }
+    function onPointer(event: PointerEvent) {
+      const node = menuFrame.current;
+      if (node && event.target instanceof Node && node.contains(event.target)) return;
+      setMenuId(null);
+    }
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuId]);
+
   useEffect(() => {
     if (!dialog || busy) return;
     function onKey(event: KeyboardEvent) {
@@ -198,6 +331,12 @@ export function DocumentsBoard({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [dialog, busy]);
+
+  useEffect(() => {
+    const node = codeFrame.current;
+    if (!node || !folderCode) return;
+    node.innerHTML = folderCode.svg.replace(/<\?xml[^>]*>/, "");
+  }, [folderCode]);
 
   useEffect(() => {
     if (!toast) return;
@@ -227,22 +366,29 @@ export function DocumentsBoard({
     setDialog("archive");
   }
 
+  function askRestore(id: string) {
+    setTargetId(id);
+    setError("");
+    setDialog("restore");
+  }
+
   async function confirmAction() {
-    if (!targetId || (dialog !== "delete" && dialog !== "archive") || busy) return;
+    if (!targetId || (dialog !== "delete" && dialog !== "archive" && dialog !== "restore") || busy) return;
     setBusy(true);
     setError("");
-    const response = await fetch(dialog === "delete" ? `/api/documents/${targetId}` : `/api/documents/${targetId}/archive`, {
-      method: dialog === "delete" ? "DELETE" : "POST",
-    });
+    const path =
+      dialog === "delete" ? `/api/documents/${targetId}` : dialog === "archive" ? `/api/documents/${targetId}/archive` : `/api/documents/${targetId}/restore`;
+    const response = await fetch(path, { method: dialog === "delete" ? "DELETE" : "POST" });
     setBusy(false);
     if (!response.ok) {
-      setError(dialog === "delete" ? copy.documentDeleteFailed : copy.documentArchiveFailed);
+      setError(dialog === "delete" ? copy.documentDeleteFailed : dialog === "archive" ? copy.documentArchiveFailed : copy.documentRestoreFailed);
       return;
     }
-    const deleted = dialog === "delete";
+    const finished = dialog;
     setDialog(null);
     setTargetId(null);
-    if (deleted) setToast(copy.documentDeleted);
+    if (finished === "delete") setToast(copy.documentDeleted);
+    if (finished === "restore") setToast(copy.documentRestored);
     router.refresh();
   }
 
@@ -374,12 +520,86 @@ export function DocumentsBoard({
 
       {insideFolder ? (
         <div className="mt-6">
-          <button type="button" onClick={() => setOpenFolder(null)} className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600">
+          <button
+            type="button"
+            onClick={() => {
+              setOpenFolder(null);
+              setFolderCode(null);
+              setError("");
+            }}
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-indigo-600"
+          >
             <svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M12 4.5 6.5 10 12 15.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {copy.folderBack}
           </button>
+          {currentFolder ? (
+            <div className="mt-4 rounded-3xl bg-white px-4 py-4 shadow-sm">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => askRenameFolder(currentFolder)}
+                  className="min-h-11 rounded-xl border border-indigo-200 bg-white px-4 text-sm font-medium text-indigo-700"
+                >
+                  {copy.folderRename}
+                </button>
+                {shown.length === 0 && folderHistory.length === 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => askDeleteFolder(currentFolder)}
+                    className="min-h-11 rounded-xl px-4 text-sm font-medium text-rose-600"
+                  >
+                    {copy.folderDelete}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => showFolderCode(currentFolder.id)}
+                  className="min-h-11 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 text-sm font-medium text-white disabled:opacity-40"
+                >
+                  {(knownCode[currentFolder.id] ?? currentFolder.hasCode) ? copy.folderCodeShow : copy.folderCodeCreate}
+                </button>
+              </div>
+              <div className="mt-4">
+                <h2 className="text-base font-semibold text-gray-800">{copy.folderCodeTitle}</h2>
+                <p className="mt-1 text-sm leading-6 text-gray-500">{copy.folderCodeHint}</p>
+              </div>
+              {folderCode ? (
+                <div className="mt-4">
+                  <div className="mx-auto w-fit rounded-3xl border border-indigo-100 bg-white p-4">
+                    <div ref={codeFrame} role="img" aria-label={copy.folderCodeTitle} className="size-56 [&>svg]:h-full [&>svg]:w-full" />
+                  </div>
+                  <p className="mt-3 text-sm text-gray-600">
+                    {folderCode.count} {copy.folderCodeCount}
+                  </p>
+                  {folderCode.count === 0 ? <p className="mt-1 text-sm leading-6 text-gray-500">{copy.folderCodeEmptyNow}</p> : null}
+                  <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await navigator.clipboard.writeText(folderCode.url);
+                        setCodeCopied(true);
+                      }}
+                      className="min-h-11 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 text-sm font-medium text-white"
+                    >
+                      {codeCopied ? copy.shareCopied : copy.shareCopy}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={revokeFolderCode}
+                      disabled={busy}
+                      className="min-h-11 rounded-xl px-4 text-sm text-gray-500"
+                    >
+                      {copy.folderCodeRevoke}
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+              {error && dialog === null ? <p className="mt-3 text-sm text-rose-600">{error}</p> : null}
+            </div>
+          ) : null}
           {shown.length === 0 ? (
             <p className="mt-6 text-sm text-gray-500">{copy.folderEmpty}</p>
           ) : (
@@ -417,7 +637,9 @@ export function DocumentsBoard({
                     dateLabel={dateLabel(document)}
                     statusLabel={statusLabel[document.status]}
                     viewLabel={copy.documentView}
+                    restoreLabel={copy.documentRestore}
                     deleteLabel={copy.documentDelete}
+                    onRestore={() => askRestore(document.id)}
                     onDelete={() => askDelete(document.id)}
                   />
                 ))}
@@ -431,19 +653,74 @@ export function DocumentsBoard({
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {folders.map((folder) => {
             const count = active.filter((item) => item.folderId === folder.id).length;
+            const hasCode = knownCode[folder.id] ?? folder.hasCode;
             return (
-              <button
-                key={folder.id}
-                type="button"
-                onClick={() => setOpenFolder(folder.id)}
-                className="rounded-3xl p-3 text-start transition hover:bg-white/80"
-              >
-                <SideFolder label={folder.name} />
-                <h2 className="mt-2 text-base font-semibold text-gray-800">{folder.name}</h2>
-                <p className="text-sm text-gray-500">
-                  {count} {copy.folderPermits}
-                </p>
-              </button>
+              <div key={folder.id} className={cn("relative rounded-3xl p-3 text-start transition hover:bg-white/80", menuId === folder.id && "z-20")}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuId(null);
+                    setFolderCode(null);
+                    setError("");
+                    setOpenFolder(folder.id);
+                  }}
+                  className="w-full text-start"
+                >
+                  <SideFolder label={folder.name} />
+                  <h2 className="mt-2 text-base font-semibold text-gray-800">{folder.name}</h2>
+                  <p className="text-sm text-gray-500">
+                    {count} {copy.folderPermits}
+                  </p>
+                </button>
+                <div ref={menuId === folder.id ? menuFrame : undefined} className="absolute left-2 top-2 z-10">
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={menuId === folder.id}
+                    aria-label={`${copy.folderMenu}, ${folder.name}`}
+                    onClick={() => setMenuId((current) => (current === folder.id ? null : folder.id))}
+                    className="inline-flex size-11 items-center justify-center rounded-full bg-white/95 text-gray-700 shadow-sm"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
+                      <circle cx="12" cy="5" r="1.6" />
+                      <circle cx="12" cy="12" r="1.6" />
+                      <circle cx="12" cy="19" r="1.6" />
+                    </svg>
+                  </button>
+                  {menuId === folder.id ? (
+                    <div role="menu" className="absolute left-0 top-12 z-20 w-44 overflow-hidden rounded-2xl bg-white py-1 text-start shadow-xl shadow-indigo-200/80">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => askRenameFolder(folder)}
+                        className="flex min-h-11 w-full items-center px-4 text-sm font-medium text-gray-800 hover:bg-indigo-50"
+                      >
+                        {copy.folderRename}
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => askDeleteFolder(folder)}
+                        className="flex min-h-11 w-full items-center px-4 text-sm font-medium text-rose-600 hover:bg-rose-50"
+                      >
+                        {copy.folderDelete}
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        disabled={busy}
+                        onClick={() => {
+                          setMenuId(null);
+                          void showFolderCode(folder.id);
+                        }}
+                        className="flex min-h-11 w-full items-center px-4 text-start text-sm font-medium text-indigo-700 hover:bg-indigo-50 disabled:opacity-40"
+                      >
+                        {hasCode ? copy.folderCodeShow : copy.folderCodeCreate}
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
             );
           })}
           {looseCount > 0 ? (
@@ -462,9 +739,9 @@ export function DocumentsBoard({
         </div>
       )}
 
-      {dialog === "folder" ? (
-        <Dialog title={copy.folderCreate} locked={busy} onClose={closeForm}>
-          <form onSubmit={createFolder}>
+      {dialog === "folder" || dialog === "rename" ? (
+        <Dialog title={dialog === "rename" ? copy.folderRename : copy.folderCreate} locked={busy} onClose={closeForm}>
+          <form onSubmit={dialog === "rename" ? renameFolder : createFolder}>
             <label className="mt-4 block text-sm font-medium text-gray-700">
               {copy.foldersTitle}
               <input
@@ -479,8 +756,8 @@ export function DocumentsBoard({
             </label>
             {folderError ? <p className="mt-3 text-sm text-rose-600">{folderError}</p> : null}
             <div className="mt-5 flex gap-2">
-              <button type="submit" className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2 text-sm font-medium text-white">
-                {copy.folderCreate}
+              <button type="submit" disabled={busy} className="min-h-11 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-4 text-sm font-medium text-white disabled:opacity-40">
+                {dialog === "rename" ? copy.folderRename : copy.folderCreate}
               </button>
               <button type="button" onClick={closeForm} className="rounded-lg px-4 py-2 text-sm text-gray-500">
                 {copy.documentCancel}
@@ -490,10 +767,34 @@ export function DocumentsBoard({
         </Dialog>
       ) : null}
 
-      {dialog === "delete" || dialog === "archive" ? (
-        <Dialog title={dialog === "delete" ? copy.documentDeleteTitle : copy.documentArchiveTitle} locked={busy} onClose={closeForm}>
+      {dialog === "deleteFolder" ? (
+        <Dialog title={copy.folderDeleteTitle} locked={busy} onClose={closeForm}>
+          <p className="mt-3 text-sm leading-6 text-gray-600">{copy.folderDeleteConfirm}</p>
+          {error ? <p className="mt-3 text-sm text-rose-600">{error}</p> : null}
+          <div className="mt-5 flex gap-2">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={confirmDeleteFolder}
+              className="min-h-11 rounded-lg bg-rose-600 px-4 text-sm font-medium text-white disabled:opacity-40"
+            >
+              {copy.documentDeleteYes}
+            </button>
+            <button type="button" onClick={closeForm} disabled={busy} className="min-h-11 rounded-lg px-4 text-sm text-gray-500">
+              {copy.documentCancel}
+            </button>
+          </div>
+        </Dialog>
+      ) : null}
+
+      {dialog === "delete" || dialog === "archive" || dialog === "restore" ? (
+        <Dialog
+          title={dialog === "delete" ? copy.documentDeleteTitle : dialog === "archive" ? copy.documentArchiveTitle : copy.documentRestoreTitle}
+          locked={busy}
+          onClose={closeForm}
+        >
           <p className="mt-3 text-sm leading-6 text-gray-600">
-            {dialog === "delete" ? copy.documentDeleteConfirm : copy.documentArchiveConfirm}
+            {dialog === "delete" ? copy.documentDeleteConfirm : dialog === "archive" ? copy.documentArchiveConfirm : copy.documentRestoreConfirm}
           </p>
           {error ? <p className="mt-3 text-sm text-rose-600">{error}</p> : null}
           <div className="mt-5 flex gap-2">
@@ -502,11 +803,11 @@ export function DocumentsBoard({
               disabled={busy}
               onClick={confirmAction}
               className={cn(
-                "rounded-lg px-4 py-2 text-sm font-medium text-white",
+                "min-h-11 rounded-lg px-4 text-sm font-medium text-white",
                 dialog === "delete" ? "bg-rose-600" : "bg-gradient-to-r from-blue-500 to-indigo-600",
               )}
             >
-              {dialog === "delete" ? copy.documentDeleteYes : copy.documentArchiveTitle}
+              {dialog === "delete" ? copy.documentDeleteYes : dialog === "archive" ? copy.documentArchiveTitle : copy.documentRestore}
             </button>
             <button type="button" onClick={closeForm} disabled={busy} className="rounded-lg px-4 py-2 text-sm text-gray-500">
               {copy.documentCancel}
@@ -796,6 +1097,7 @@ function DocumentCard({
   statusLabel,
   viewLabel,
   archiveLabel,
+  restoreLabel,
   deleteLabel,
   renewLabel,
   moveLabel,
@@ -803,6 +1105,7 @@ function DocumentCard({
   onRenew,
   onMove,
   onArchive,
+  onRestore,
   onDelete,
 }: {
   document: DocumentRow;
@@ -811,6 +1114,7 @@ function DocumentCard({
   statusLabel: string;
   viewLabel: string;
   archiveLabel?: string;
+  restoreLabel?: string;
   deleteLabel?: string;
   renewLabel?: string;
   moveLabel?: string;
@@ -818,6 +1122,7 @@ function DocumentCard({
   onRenew?: () => void;
   onMove?: (folderId: string) => void;
   onArchive?: () => void;
+  onRestore?: () => void;
   onDelete?: () => void;
 }) {
   return (
@@ -881,8 +1186,13 @@ function DocumentCard({
             </svg>
           </button>
         ) : null}
+        {onRestore && restoreLabel ? (
+          <button type="button" onClick={onRestore} className="min-h-11 rounded-lg px-3 text-sm font-medium text-indigo-700">
+            {restoreLabel}
+          </button>
+        ) : null}
         {onArchive && archiveLabel ? (
-          <button type="button" onClick={onArchive} className="rounded-lg px-3 py-1 text-sm font-medium text-gray-600">
+          <button type="button" onClick={onArchive} className="min-h-11 rounded-lg px-3 text-sm font-medium text-gray-600">
             {archiveLabel}
           </button>
         ) : null}

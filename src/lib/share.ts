@@ -1,4 +1,4 @@
-import { randomBytes } from "crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypto";
 import QRCode from "qrcode";
 import { appOrigin } from "@/lib/google";
 import { buildBundle } from "@/lib/bundle-pdf";
@@ -8,6 +8,30 @@ import { hashSessionToken } from "@/lib/session";
 import { deleteObject, readObject, writeObject } from "@/lib/storage";
 
 const durations = new Set([15, 60, 1440]);
+
+function sealKey() {
+  return createHash("sha256").update(process.env.SESSION_SECRET || "approvals-dev").digest();
+}
+
+export function sealShareToken(token: string) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", sealKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(token, "utf8"), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return Buffer.concat([iv, tag, encrypted]).toString("base64url");
+}
+
+export function openShareToken(sealed: string) {
+  const raw = Buffer.from(sealed, "base64url");
+  if (raw.length < 29) throw new Error("seal");
+  const iv = raw.subarray(0, 12);
+  const tag = raw.subarray(12, 28);
+  const encrypted = raw.subarray(28);
+  const decipher = createDecipheriv("aes-256-gcm", sealKey(), iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(encrypted), decipher.final()]).toString("utf8");
+}
+
 
 const permitSelect = {
   id: true,
@@ -99,7 +123,7 @@ export async function createBundleShare(
   }
 
   const previous = await prisma.shareLink.findMany({
-    where: { userId, revokedAt: null, id: { not: share.id } },
+    where: { userId, revokedAt: null, folderId: null, id: { not: share.id } },
     select: { id: true, bundleKey: true },
   });
   if (previous.length > 0) {
@@ -146,7 +170,7 @@ async function resolveSharePermits(shareId: string) {
 
 export async function findLiveShareId(userId: string) {
   const share = await getPrisma().shareLink.findFirst({
-    where: { userId, revokedAt: null },
+    where: { userId, revokedAt: null, folderId: null },
     orderBy: { createdAt: "desc" },
     select: { id: true, expiresAt: true, followsPermits: true, bundleKey: true },
   });
@@ -176,7 +200,7 @@ export async function revokeSharesForDocument(userId: string, documentId: string
 export async function revokeBundleShares(userId: string) {
   const prisma = getPrisma();
   const live = await prisma.shareLink.findMany({
-    where: { userId, revokedAt: null },
+    where: { userId, revokedAt: null, folderId: null },
     select: { id: true, bundleKey: true },
   });
   if (live.length === 0) return;
@@ -187,6 +211,90 @@ export async function revokeBundleShares(userId: string) {
   await Promise.all(live.map((item) => (item.bundleKey ? deleteObject(item.bundleKey).catch(() => undefined) : undefined)));
 }
 
+async function folderOpenPermits(userId: string, folderId: string) {
+  const documents = await getPrisma().document.findMany({
+    where: { userId, folderId, archivedAt: null },
+    orderBy: [{ expiresAt: { sort: "asc", nulls: "last" } }, { title: "asc" }],
+    select: permitSelect,
+  });
+  return documents.filter((document) => permitIsOpen(document.expiresAt));
+}
+
+async function bundleBytes(name: string, documents: PermitRow[]) {
+  const sources = [];
+  for (const document of documents) {
+    sources.push({
+      title: document.title,
+      expiresAt: document.expiresAt,
+      mimeType: document.mimeType,
+      bytes: await readObject(document.normalizedKey),
+    });
+  }
+  return buildBundle({ name, generatedAt: new Date(), documents: sources });
+}
+
+async function shareCode(token: string) {
+  const url = `${appOrigin()}/s/${token}`;
+  const svg = await QRCode.toString(url, { type: "svg", margin: 1, color: { dark: "#111827", light: "#ffffff" } });
+  return { url, svg };
+}
+
+export async function presentFolderShare(userId: string, folderId: string) {
+  const prisma = getPrisma();
+  const folder = await prisma.folder.findFirst({ where: { id: folderId, userId }, select: { id: true } });
+  if (!folder) return { ok: false as const, code: "missing" as const };
+
+  const live = await prisma.shareLink.findMany({
+    where: { userId, folderId, revokedAt: null },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, tokenSeal: true },
+  });
+  if (live.length > 1) {
+    await prisma.shareLink.updateMany({
+      where: { id: { in: live.slice(1).map((item) => item.id) } },
+      data: { revokedAt: new Date() },
+    });
+  }
+  let share = live[0] ?? null;
+
+  if (!share) {
+    const token = randomBytes(32).toString("base64url");
+    share = await prisma.shareLink.create({
+      data: {
+        userId,
+        folderId,
+        tokenHash: hashSessionToken(token),
+        tokenSeal: sealShareToken(token),
+        expiresAt: null,
+        followsPermits: true,
+      },
+      select: { id: true, tokenSeal: true },
+    });
+  }
+
+  if (!share?.tokenSeal) return { ok: false as const, code: "failed" as const };
+  let token: string;
+  try {
+    token = openShareToken(share.tokenSeal);
+  } catch {
+    return { ok: false as const, code: "failed" as const };
+  }
+  const permits = await folderOpenPermits(userId, folderId);
+  const code = await shareCode(token);
+  return { ok: true as const, id: share.id, url: code.url, svg: code.svg, count: permits.length };
+}
+
+export async function revokeFolderShare(userId: string, folderId: string) {
+  const prisma = getPrisma();
+  const folder = await prisma.folder.findFirst({ where: { id: folderId, userId }, select: { id: true } });
+  if (!folder) return false;
+  await prisma.shareLink.updateMany({
+    where: { userId, folderId, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+  return true;
+}
+
 export async function openSharePdf(token: string) {
   if (token.length < 20 || token.length > 200) return null;
   const prisma = getPrisma();
@@ -194,6 +302,8 @@ export async function openSharePdf(token: string) {
     where: { tokenHash: hashSessionToken(token) },
     select: {
       id: true,
+      userId: true,
+      folderId: true,
       expiresAt: true,
       revokedAt: true,
       bundleKey: true,
@@ -203,20 +313,16 @@ export async function openSharePdf(token: string) {
   });
   if (!share || share.revokedAt) return null;
 
+  if (share.folderId) {
+    const documents = await folderOpenPermits(share.userId, share.folderId);
+    if (documents.length === 0) return { id: share.id, empty: true as const };
+    return { id: share.id, bytes: await bundleBytes(share.user.name, documents) };
+  }
+
   if (share.followsPermits) {
     const documents = await resolveSharePermits(share.id);
     if (documents.length === 0) return null;
-    const sources = [];
-    for (const document of documents) {
-      sources.push({
-        title: document.title,
-        expiresAt: document.expiresAt,
-        mimeType: document.mimeType,
-        bytes: await readObject(document.normalizedKey),
-      });
-    }
-    const bytes = await buildBundle({ name: share.user.name, generatedAt: new Date(), documents: sources });
-    return { id: share.id, bytes };
+    return { id: share.id, bytes: await bundleBytes(share.user.name, documents) };
   }
 
   if (!share.bundleKey || !share.expiresAt || share.expiresAt <= new Date()) return null;

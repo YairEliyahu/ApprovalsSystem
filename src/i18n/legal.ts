@@ -35,7 +35,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
     footerNav: "מידע משפטי",
     terms: {
       title: "תנאי שימוש",
-      updated: "עודכן ב־4 בנובמבר 2026",
+      updated: "עודכן ב־8 בנובמבר 2026",
       sections: [
         {
           heading: "מה השירות",
@@ -55,15 +55,15 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           heading: "החשבון והקבצים",
           paragraphs: [
             "החשבון נפתח באימייל וסיסמה או בחשבון Google. המשתמש אחראי לשמור על פרטי הכניסה ולא להעלות קובץ שאין לו זכות להחזיק בו.",
-            "אפשר לשמור אישור בארכיון. קובץ בארכיון נשאר באחסון, יוצא מהרשימה הפעילה, ולא נשלחת עליו תזכורת.",
+            "אפשר לשמור אישור בארכיון. קובץ בארכיון נשאר באחסון, יוצא מהרשימה הפעילה, ולא נשלחת עליו תזכורת. אפשר להחזיר אותו לרשימה הפעילה.",
             "מחיקה לצמיתות מוחקת את רשומת האישור ואת הקבצים מהאחסון. אי אפשר לשחזר אותם אחרי האישור בחלון המחיקה.",
           ],
         },
         {
           heading: "הברקוד",
           paragraphs: [
-            "הברקוד מוביל לקישור. אפשר לבחור משך קצר, או להשאיר את הקישור פתוח כל עוד יש בין האישורים שנבחרו אישור שעדיין בתוקף. במצב הזה הסריקה מציגה רק אישורים שבתוקף, ואישור שחודש נשאר באותו ברקוד. הקישור נשמר אצלנו רק כגיבוב. יצירת ברקוד חדש מבטלת קישור קודם שעדיין פתוח.",
-            "מי שפותח את הקישור רואה PDF של האישורים. אין לשתף קישור עם מי שלא אמור לראות את המסמכים. ביטול הקישור מפסיק את הגישה. בקישור קצר, מחיקה או העברה לארכיון של אישור שמכוסה בו מפסיקה את הקישור. בקישור לפי תוקף, אישור שנמחק או הועבר לארכיון יוצא מהקובץ, והקישור נשאר כל עוד נשאר אישור בתוקף.",
+            "הברקוד מוביל לקישור. אפשר לבחור משך קצר, או להשאיר את הקישור פתוח כל עוד יש בין האישורים שנבחרו אישור שעדיין בתוקף. במצב הזה הסריקה מציגה רק אישורים שבתוקף, ואישור שחודש נשאר באותו ברקוד. לתיקייה אפשר גם ברקוד קבוע: אותו קישור, ובכל סריקה נפתחים האישורים שבתוקף בתיקייה באותו רגע. הוספה, העברה או חידוש מתעדכנים בסריקה הבאה. אישור שפג יוצא מהקובץ, והקישור נשאר עד לביטול או למחיקת התיקייה. קישור קצר נשמר אצלנו רק כגיבוב. בברקוד קבוע נשמר גם עותק מוצפן של הקישור, כדי שבעל החשבון יוכל להציג שוב את אותו קוד. יצירת ברקוד קצר חדש מבטלת קישור קצר קודם, ולא מבטלת ברקוד קבוע של תיקייה.",
+            "מי שפותח את הקישור רואה PDF של האישורים. אין לשתף קישור עם מי שלא אמור לראות את המסמכים. ביטול הקישור מפסיק את הגישה. בקישור קצר, מחיקה או העברה לארכיון של אישור שמכוסה בו מפסיקה את הקישור. בקישור לפי תוקף, אישור שנמחק או הועבר לארכיון יוצא מהקובץ, והקישור נשאר כל עוד נשאר אישור בתוקף. בברקוד קבוע של תיקייה, אישור שיוצא מהתיקייה, נמחק או עובר לארכיון יוצא מהקובץ בלי לבטל את הקישור.",
           ],
         },
         {
@@ -89,7 +89,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
     },
     privacy: {
       title: "מדיניות פרטיות",
-      updated: "עודכן ב־4 בנובמבר 2026",
+      updated: "עודכן ב־8 בנובמבר 2026",
       sections: [
         {
           heading: "מי אחראי למידע",
@@ -102,7 +102,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           paragraphs: [
             "בחשבון נשמרים שם, אימייל, טלפון אם הוזן, וסיסמה רק כגיבוב. בחשבון Google נשמר מזהה החשבון אצל Google, בלי הסיסמה של Google.",
             "לכל אישור נשמרים השם שניתן לו, תאריך התוקף, התיקייה, הקובץ המקורי והעותק שמיועד לצפייה. בקובץ עצמו עשויים להופיע פרטים אישיים, כולל מספר זהות, לפי מה שהמשתמש העלה.",
-            "נשמרים גם מועד שליחת תזכורת, כדי לא לשלוח אותה שוב על אותו תוקף, וגיבוב של קישור ברקוד. הקישור הגולמי לא נשמר.",
+            "נשמרים גם מועד שליחת תזכורת, כדי לא לשלוח אותה שוב על אותו תוקף, וגיבוב של קישור ברקוד. קישור קצר לא נשמר כטקסט. בברקוד קבוע של תיקייה נשמר גם עותק מוצפן של הקישור, כדי להציג שוב את אותו קוד לבעל החשבון.",
           ],
         },
         {
@@ -121,7 +121,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "מי רואה אישור",
           paragraphs: [
-            "האישורים גלויים לבעל החשבון אחרי התחברות. אדם שקיבל ברקוד רואה רק את המסמך המאוחד, ורק כל עוד הקישור בתוקף ולא בוטל. אין לו גישה לחשבון.",
+            "האישורים גלויים לבעל החשבון אחרי התחברות. אדם שקיבל ברקוד רואה רק את המסמך המאוחד, ורק כל עוד הקישור פעיל ולא בוטל. אין לו גישה לחשבון.",
           ],
         },
         {
@@ -133,7 +133,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "כמה זמן זה נשמר",
           paragraphs: [
-            "אישור נשמר עד שהמשתמש מוחק אותו. אישור בארכיון נשמר עד למחיקה. קישור ברקוד מפסיק לעבוד כשהזמן שנבחר נגמר, כשאין עוד אישור בתוקף מבין מה שנבחר, כשנוצר קישור חדש, או כשהמשתמש מבטל אותו.",
+            "אישור נשמר עד שהמשתמש מוחק אותו. אישור בארכיון נשמר עד למחיקה. קישור קצר מפסיק לעבוד כשהזמן שנבחר נגמר, כשאין עוד אישור בתוקף מבין מה שנבחר, כשנוצר קישור קצר חדש, או כשהמשתמש מבטל אותו. ברקוד קבוע של תיקייה נשאר עד שהמשתמש מבטל אותו או מוחק את התיקייה, גם אם אין כרגע אישור בתוקף.",
             "אפשר לבקש מחיקה של החשבון ושל הקבצים דרך " + contact + ". נמחק את מה שאפשר למחוק, ונשמור רק מה שהדין מחייב.",
           ],
         },
@@ -181,7 +181,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
     footerNav: "معلومات قانونية",
     terms: {
       title: "شروط الاستخدام",
-      updated: "حُدّث في 4 نوفمبر 2026",
+      updated: "حُدّث في 8 نوفمبر 2026",
       sections: [
         {
           heading: "ما الخدمة",
@@ -201,15 +201,15 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           heading: "الحساب والملفات",
           paragraphs: [
             "يُفتح الحساب بالبريد وكلمة المرور أو بحساب Google. المستخدم مسؤول عن حفظ بيانات الدخول وعن عدم رفع ملف لا يحق له الاحتفاظ به.",
-            "يمكن نقل تصريح إلى الأرشيف. يبقى الملف مخزناً، ويخرج من القائمة النشطة، ولا تُرسل عنه تذكيرات.",
+            "يمكن نقل تصريح إلى الأرشيف. يبقى الملف مخزناً، ويخرج من القائمة النشطة، ولا تُرسل عنه تذكيرات. يمكن إعادته إلى القائمة النشطة.",
             "الحذف النهائي يزيل سجل التصريح والملفات من التخزين. لا يمكن استعادتها بعد التأكيد.",
           ],
         },
         {
           heading: "الرمز",
           paragraphs: [
-            "الرمز يفتح رابطاً. يمكن اختيار مدة قصيرة، أو إبقاء الرابط مفتوحاً ما دام بين التصاريح المختارة تصريح ما زال سارياً. في هذا الوضع يعرض المسح التصاريح السارية فقط، والتصريح المجدَّد يبقى على الرمز نفسه. نحتفظ ببصمة الرابط فقط. إنشاء رمز جديد يلغي الرابط السابق الذي ما زال مفتوحاً.",
-            "من يفتح الرابط يرى PDF التصاريح. لا تشارك الرابط مع من لا يجب أن يرى المستندات. إلغاء الرابط يوقف الوصول. في الرابط القصير، حذف تصريح مشمول أو نقله إلى الأرشيف يوقف الرابط. في الرابط حسب الصلاحية يخرج التصريح المحذوف أو المؤرشف من الملف، ويبقى الرابط ما دام هناك تصريح سارٍ.",
+            "الرمز يفتح رابطاً. يمكن اختيار مدة قصيرة، أو إبقاء الرابط مفتوحاً ما دام بين التصاريح المختارة تصريح ما زال سارياً. في هذا الوضع يعرض المسح التصاريح السارية فقط، والتصريح المجدَّد يبقى على الرمز نفسه. للمجلد أيضاً باركود ثابت: الرابط نفسه، وكل مسح يفتح التصاريح السارية الموجودة في المجلد في تلك اللحظة. الإضافة أو النقل أو التجديد تظهر في المسح التالي. التصريح المنتهي يخرج من الملف، ويبقى الرابط حتى الإلغاء أو حذف المجلد. الرابط القصير يُحفظ لدينا كبصمة فقط. في الباركود الثابت يُحفظ أيضاً نسخة مشفّرة من الرابط حتى يستطيع صاحب الحساب عرض الرمز نفسه مرة أخرى. إنشاء باركود قصير جديد يلغي الرابط القصير السابق، ولا يلغي الباركود الثابت للمجلد.",
+            "من يفتح الرابط يرى PDF التصاريح. لا تشارك الرابط مع من لا يجب أن يرى المستندات. إلغاء الرابط يوقف الوصول. في الرابط القصير، حذف تصريح مشمول أو نقله إلى الأرشيف يوقف الرابط. في الرابط حسب الصلاحية يخرج التصريح المحذوف أو المؤرشف من الملف، ويبقى الرابط ما دام هناك تصريح سارٍ. في الباركود الثابت للمجلد، التصريح الذي يخرج من المجلد أو يُحذف أو يُؤرشف يخرج من الملف من دون إلغاء الرابط.",
           ],
         },
         {
@@ -233,7 +233,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
     },
     privacy: {
       title: "سياسة الخصوصية",
-      updated: "حُدّث في 4 نوفمبر 2026",
+      updated: "حُدّث في 8 نوفمبر 2026",
       sections: [
         {
           heading: "من المسؤول عن المعلومات",
@@ -244,7 +244,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           paragraphs: [
             "في الحساب يُحفظ الاسم والبريد والهاتف إن أُدخل، وكلمة المرور كبصمة فقط. في حساب Google يُحفظ معرّف الحساب لدى Google من دون كلمة مرور Google.",
             "لكل تصريح يُحفظ الاسم الذي أعطيته وتاريخ الانتهاء والمجلد والملف الأصلي والنسخة المعدة للعرض. قد يحتوي الملف على بيانات شخصية، بما فيها رقم هوية، حسب ما رفعه المستخدم.",
-            "يُحفظ أيضاً وقت إرسال التذكير حتى لا يُرسل مرة أخرى لنفس تاريخ الانتهاء، وبصمة رابط الرمز. الرابط الخام لا يُحفظ.",
+            "يُحفظ أيضاً وقت إرسال التذكير حتى لا يُرسل مرة أخرى لنفس تاريخ الانتهاء، وبصمة رابط الرمز. الرابط القصير لا يُحفظ كنص. في الباركود الثابت للمجلد تُحفظ أيضاً نسخة مشفّرة من الرابط، لعرض الرمز نفسه مرة أخرى لصاحب الحساب.",
           ],
         },
         {
@@ -263,7 +263,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "من يرى التصريح",
           paragraphs: [
-            "التصاريح ظاهرة لصاحب الحساب بعد تسجيل الدخول. من استلم رمزاً يرى المستند الموحّد فقط، وطالما أن الرابط ساري ولم يُلغَ. ليست لديه صلاحية على الحساب.",
+            "التصاريح ظاهرة لصاحب الحساب بعد تسجيل الدخول. من استلم رمزاً يرى المستند الموحّد فقط، وطالما أن الرابط فعّال ولم يُلغَ. ليست لديه صلاحية على الحساب.",
           ],
         },
         {
@@ -275,7 +275,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "مدة الاحتفاظ",
           paragraphs: [
-            "يبقى التصريح إلى أن يحذفه المستخدم. يبقى تصريح الأرشيف إلى حين الحذف. يتوقف رابط الرمز عند انتهاء المدة المختارة، أو عندما لا يبقى تصريح سارٍ من بين ما اختير، أو عند إنشاء رابط جديد، أو عند إلغائه.",
+            "يبقى التصريح إلى أن يحذفه المستخدم. يبقى تصريح الأرشيف إلى حين الحذف. يتوقف الرابط القصير عند انتهاء المدة المختارة، أو عندما لا يبقى تصريح سارٍ من بين ما اختير، أو عند إنشاء رابط قصير جديد، أو عند إلغائه. يبقى الباركود الثابت للمجلد حتى يلغيّه المستخدم أو يحذف المجلد، حتى لو لم يكن هناك تصريح سارٍ في تلك اللحظة.",
             "يمكن طلب حذف الحساب والملفات عبر " + contact + ". نحذف ما يمكن حذفه، ونبقي فقط ما يوجبه القانون.",
           ],
         },
@@ -321,7 +321,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
     footerNav: "Legal information",
     terms: {
       title: "Terms of use",
-      updated: "Updated 4 November 2026",
+      updated: "Updated 8 November 2026",
       sections: [
         {
           heading: "The service",
@@ -341,15 +341,15 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           heading: "The account and the files",
           paragraphs: [
             "An account is opened with email and a password, or with Google. The user must keep the sign-in details safe and must not upload a file they have no right to hold.",
-            "A permit can be archived. The file stays in storage, leaves the active list, and no longer receives a reminder.",
+            "A permit can be archived. The file stays in storage, leaves the active list, and no longer receives a reminder. It can be restored to the active list.",
             "Permanent deletion removes the permit record and the files from storage. They cannot be restored after the deletion is confirmed.",
           ],
         },
         {
           heading: "The barcode",
           paragraphs: [
-            "The barcode opens a link. A short duration can be chosen, or the link can stay open while a selected permit is still valid. In that mode a scan shows only permits that are still valid, and a renewed permit stays on the same barcode. We store only a hash of the link. Creating a new barcode revokes an earlier link that is still open.",
-            "Whoever opens the link sees a PDF of the permits. Do not share a link with anyone who should not see the documents. Revoking the link stops that access. On a short link, deleting or archiving a permit it includes stops the link. On a link that follows validity, a deleted or archived permit leaves the file, and the link stays while a permit is still valid.",
+            "The barcode opens a link. A short duration can be chosen, or the link can stay open while a selected permit is still valid. In that mode a scan shows only permits that are still valid, and a renewed permit stays on the same barcode. A folder can also have a permanent barcode: the same link, and each scan opens the permits in that folder that are valid at that moment. Adding, moving, or renewing a permit shows up on the next scan. An expired permit leaves the file, and the link stays until it is revoked or the folder is deleted. A short link is stored only as a hash. A permanent barcode also stores an encrypted copy of the link, so the account owner can show the same code again. Creating a new short barcode revokes an earlier short link, and does not revoke a folder's permanent barcode.",
+            "Whoever opens the link sees a PDF of the permits. Do not share a link with anyone who should not see the documents. Revoking the link stops that access. On a short link, deleting or archiving a permit it includes stops the link. On a link that follows validity, a deleted or archived permit leaves the file, and the link stays while a permit is still valid. On a permanent folder barcode, a permit that leaves the folder, is deleted, or is archived leaves the file without revoking the link.",
           ],
         },
         {
@@ -375,7 +375,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
     },
     privacy: {
       title: "Privacy policy",
-      updated: "Updated 4 November 2026",
+      updated: "Updated 8 November 2026",
       sections: [
         {
           heading: "Who is responsible",
@@ -388,7 +388,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           paragraphs: [
             "An account stores a name, an email, a phone number if one was entered, and a password only as a hash. A Google account stores Google's account identifier, not the Google password.",
             "Each permit stores the name given to it, the expiry date, the folder, the original file, and the copy used for viewing. The file itself may contain personal details, including an identity number, depending on what was uploaded.",
-            "We also store when a reminder was sent, so the same expiry is not emailed again, and a hash of a barcode link. The raw link is not stored.",
+            "We also store when a reminder was sent, so the same expiry is not emailed again, and a hash of a barcode link. A short link is not stored as text. A permanent folder barcode also stores an encrypted copy of the link, so the same code can be shown again to the account owner.",
           ],
         },
         {
@@ -407,7 +407,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "Who can see a permit",
           paragraphs: [
-            "Permits are visible to the account owner after sign-in. A person who receives a barcode sees only the combined document, and only while the link is valid and has not been revoked. They do not get access to the account.",
+            "Permits are visible to the account owner after sign-in. A person who receives a barcode sees only the combined document, and only while the link is active and has not been revoked. They do not get access to the account.",
           ],
         },
         {
@@ -419,7 +419,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
         {
           heading: "How long it is kept",
           paragraphs: [
-            "A permit stays until the user deletes it. An archived permit stays until it is deleted. A barcode link stops working when the chosen time ends, when none of the selected permits are still valid, when a new link is created, or when the user revokes it.",
+            "A permit stays until the user deletes it. An archived permit stays until it is deleted. A short link stops working when the chosen time ends, when none of the selected permits are still valid, when a new short link is created, or when the user revokes it. A permanent folder barcode stays until the user revokes it or deletes the folder, even if no permit is valid at that moment.",
             "You can ask for the account and the files to be deleted through " + contact + ". We delete what can be deleted, and keep only what the law requires.",
           ],
         },

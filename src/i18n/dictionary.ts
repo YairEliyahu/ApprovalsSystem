@@ -86,6 +86,11 @@ export type SignInCopy = {
   documentArchiveTitle: string;
   documentArchiveConfirm: string;
   documentArchiveFailed: string;
+  documentRestore: string;
+  documentRestoreTitle: string;
+  documentRestoreConfirm: string;
+  documentRestored: string;
+  documentRestoreFailed: string;
   documentCancel: string;
   documentsHistory: string;
   documentsHistoryEmpty: string;
@@ -99,6 +104,25 @@ export type SignInCopy = {
   folderMove: string;
   folderPermits: string;
   folderInvalid: string;
+  folderMenu: string;
+  folderNotEmpty: string;
+  folderRename: string;
+  folderRenamed: string;
+  folderRenameFailed: string;
+  folderDelete: string;
+  folderDeleteTitle: string;
+  folderDeleteConfirm: string;
+  folderDeleted: string;
+  folderDeleteFailed: string;
+  folderCodeTitle: string;
+  folderCodeHint: string;
+  folderCodeCreate: string;
+  folderCodeShow: string;
+  folderCodeRevoke: string;
+  folderCodeRevoked: string;
+  folderCodeFailed: string;
+  folderCodeCount: string;
+  folderCodeEmptyNow: string;
   statusExpired: string;
   statusIndefinite: string;
   shareTitle: string;
@@ -127,6 +151,7 @@ export type SignInCopy = {
   shareReplace: string;
   shareLiveWithoutCode: string;
   shareInactive: string;
+  shareFolderQuiet: string;
   settingsTitle: string;
   settingsReminder: string;
   settingsReminderHint: string;
@@ -257,6 +282,11 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentArchiveTitle: "העברה לארכיון",
     documentArchiveConfirm: "האישור יישמר בארכיון והקובץ לא יימחק. לא יישלחו עליו תזכורות לחידוש, והוא לא ייכלל בברקוד חדש.",
     documentArchiveFailed: "לא הצלחנו להעביר את האישור לארכיון.",
+    documentRestore: "החזרה מהארכיון",
+    documentRestoreTitle: "החזרה מהארכיון",
+    documentRestoreConfirm: "האישור יחזור לרשימה הפעילה. תזכורות לחידוש יחזרו, והוא ייכלל שוב בברקוד של התיקייה אם הוא בתוקף.",
+    documentRestored: "האישור חזר מהארכיון",
+    documentRestoreFailed: "לא הצלחנו להחזיר את האישור מהארכיון.",
     documentCancel: "ביטול",
     documentsHistory: "ארכיון",
     documentsHistoryEmpty: "אישור בארכיון נשמר כאן, בלי תזכורת לחידוש.",
@@ -270,6 +300,25 @@ export const dictionary: Record<Locale, SignInCopy> = {
     folderMove: "תיקייה",
     folderPermits: "אישורים",
     folderInvalid: "שם התיקייה צריך לפחות שתי אותיות",
+    folderMenu: "פעולות לתיקייה",
+    folderNotEmpty: "אפשר למחוק רק תיקייה בלי אישורים ובלי ארכיון",
+    folderRename: "שינוי שם",
+    folderRenamed: "שם התיקייה עודכן",
+    folderRenameFailed: "לא הצלחנו לשנות את השם",
+    folderDelete: "מחיקת תיקייה",
+    folderDeleteTitle: "מחיקת תיקייה",
+    folderDeleteConfirm: "התיקייה ריקה ותימחק. אי אפשר לשחזר אותה.",
+    folderDeleted: "התיקייה נמחקה",
+    folderDeleteFailed: "לא הצלחנו למחוק את התיקייה",
+    folderCodeTitle: "ברקוד קבוע לתיקייה",
+    folderCodeHint: "הקוד נשאר אותו קוד. כל סריקה פותחת את האישורים שבתוקף בתיקייה עכשיו. הוספה, העברה או חידוש מתעדכנים לבד. אישור שפג תוקף יוצא מהקובץ, והקוד נשאר עד לביטול.",
+    folderCodeCreate: "יצירת ברקוד קבוע",
+    folderCodeShow: "הצגת הברקוד",
+    folderCodeRevoke: "ביטול הברקוד",
+    folderCodeRevoked: "הברקוד בוטל. מדבקה ישנה לא תיפתח.",
+    folderCodeFailed: "לא הצלחנו להכין את הברקוד",
+    folderCodeCount: "אישורים בתוקף בתיקייה",
+    folderCodeEmptyNow: "כרגע אין בתיקייה אישור בתוקף. הקוד נשאר, והסריקה הבאה תציג אישור חדש כשיהיה.",
     statusExpired: "פג תוקף",
     statusIndefinite: "ללא תוקף",
     shareTitle: "יצירת ברקוד",
@@ -298,6 +347,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     shareReplace: "יצירת ברקוד חדש",
     shareLiveWithoutCode: "יש קישור פעיל, אבל הברקוד נשמר רק במכשיר שיצר אותו. יצירה חדשה מחליפה את הקישור.",
     shareInactive: "הקישור אינו פעיל",
+    shareFolderQuiet: "אין כרגע אישורים בתוקף בתיקייה הזו. הברקוד נשאר פעיל.",
     settingsTitle: "הגדרות",
     settingsReminder: "מתי מתקבלת התראה",
     settingsReminderHint: "התראה לפני שתוקף האישור נגמר. חל על כל האישורים, אלא אם לאישור הוגדר מועד אחר.",
@@ -426,6 +476,11 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentArchiveTitle: "نقل إلى الأرشيف",
     documentArchiveConfirm: "يبقى التصريح محفوظاً في الأرشيف ولن يُحذف الملف. لن تُرسل تذكيرات تجديده ولن يدخل في رمز جديد.",
     documentArchiveFailed: "تعذر نقل التصريح إلى الأرشيف.",
+    documentRestore: "إعادة من الأرشيف",
+    documentRestoreTitle: "إعادة من الأرشيف",
+    documentRestoreConfirm: "يعود التصريح إلى القائمة النشطة. تعود تذكيرات التجديد، ويدخل من جديد في باركود المجلد إذا كان سارياً.",
+    documentRestored: "عاد التصريح من الأرشيف",
+    documentRestoreFailed: "تعذرت إعادة التصريح من الأرشيف.",
     documentCancel: "إلغاء",
     documentsHistory: "الأرشيف",
     documentsHistoryEmpty: "التصريح المؤرشف يبقى هنا، بدون تذكير بالتجديد.",
@@ -439,6 +494,25 @@ export const dictionary: Record<Locale, SignInCopy> = {
     folderMove: "مجلد",
     folderPermits: "تصاريح",
     folderInvalid: "اسم المجلد يحتاج حرفين على الأقل",
+    folderMenu: "إجراءات المجلد",
+    folderNotEmpty: "يمكن حذف مجلد بلا تصاريح وبلا أرشيف فقط",
+    folderRename: "تغيير الاسم",
+    folderRenamed: "تم تحديث اسم المجلد",
+    folderRenameFailed: "تعذر تغيير الاسم",
+    folderDelete: "حذف المجلد",
+    folderDeleteTitle: "حذف المجلد",
+    folderDeleteConfirm: "المجلد فارغ وسيُحذف. لا يمكن استعادته.",
+    folderDeleted: "تم حذف المجلد",
+    folderDeleteFailed: "تعذر حذف المجلد",
+    folderCodeTitle: "باركود ثابت للمجلد",
+    folderCodeHint: "يبقى الرمز نفسه. كل مسح يفتح التصاريح السارية الموجودة في المجلد الآن. الإضافة أو النقل أو التجديد تظهر في المسح التالي. التصريح المنتهي يخرج من الملف ويبقى الرمز حتى إلغائه.",
+    folderCodeCreate: "إنشاء باركود ثابت",
+    folderCodeShow: "عرض الباركود",
+    folderCodeRevoke: "إلغاء الباركود",
+    folderCodeRevoked: "تم إلغاء الباركود. الملصق القديم لن يفتح.",
+    folderCodeFailed: "تعذر تجهيز الباركود",
+    folderCodeCount: "تصاريح سارية في المجلد",
+    folderCodeEmptyNow: "لا يوجد الآن تصريح سارٍ في المجلد. يبقى الرمز، ويعرض المسح التالي تصريحاً جديداً عند توفره.",
     statusExpired: "منتهي",
     statusIndefinite: "بدون صلاحية",
     shareTitle: "إنشاء باركود",
@@ -467,6 +541,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     shareReplace: "إنشاء باركود جديد",
     shareLiveWithoutCode: "يوجد رابط نشط، لكن الباركود محفوظ فقط في الجهاز الذي أنشأه. الإنشاء من جديد يستبدل الرابط.",
     shareInactive: "الرابط غير نشط",
+    shareFolderQuiet: "لا توجد الآن تصاريح سارية في هذا المجلد. الباركود يبقى فعالاً.",
     settingsTitle: "الإعدادات",
     settingsReminder: "متى يصل التنبيه",
     settingsReminderHint: "تنبيه قبل انتهاء صلاحية التصريح. يسري على كل التصاريح، إلا إذا حُدد موعد آخر لتصريح واحد.",
@@ -595,6 +670,11 @@ export const dictionary: Record<Locale, SignInCopy> = {
     documentArchiveTitle: "Move to archive",
     documentArchiveConfirm: "The permit stays in the archive and the file is not deleted. It will not get renewal reminders and will not be added to a new barcode.",
     documentArchiveFailed: "The permit could not be archived.",
+    documentRestore: "Restore from archive",
+    documentRestoreTitle: "Restore from archive",
+    documentRestoreConfirm: "The permit returns to the active list. Renewal reminders return, and it is included again in the folder barcode if it is still valid.",
+    documentRestored: "The permit was restored from the archive",
+    documentRestoreFailed: "The permit could not be restored from the archive.",
     documentCancel: "Cancel",
     documentsHistory: "Archive",
     documentsHistoryEmpty: "An archived permit stays here, without a renewal reminder.",
@@ -608,6 +688,25 @@ export const dictionary: Record<Locale, SignInCopy> = {
     folderMove: "Folder",
     folderPermits: "permits",
     folderInvalid: "A folder name needs at least two characters",
+    folderMenu: "Folder actions",
+    folderNotEmpty: "Only a folder with no permits and no archive can be deleted",
+    folderRename: "Rename",
+    folderRenamed: "The folder name was updated",
+    folderRenameFailed: "The name could not be changed",
+    folderDelete: "Delete folder",
+    folderDeleteTitle: "Delete folder",
+    folderDeleteConfirm: "This folder is empty and will be deleted. It cannot be restored.",
+    folderDeleted: "The folder was deleted",
+    folderDeleteFailed: "The folder could not be deleted",
+    folderCodeTitle: "Permanent folder barcode",
+    folderCodeHint: "The code stays the same. Each scan opens the permits in this folder that are valid right now. Adding, moving, or renewing a permit shows up on the next scan. An expired permit leaves the file, and the code stays until it is cancelled.",
+    folderCodeCreate: "Create a permanent barcode",
+    folderCodeShow: "Show barcode",
+    folderCodeRevoke: "Cancel barcode",
+    folderCodeRevoked: "The barcode was cancelled. An old sticker will no longer open.",
+    folderCodeFailed: "The barcode could not be prepared",
+    folderCodeCount: "valid permits in the folder",
+    folderCodeEmptyNow: "This folder has no valid permit right now. The code stays, and the next scan will show a new permit when there is one.",
     statusExpired: "Expired",
     statusIndefinite: "No expiry",
     shareTitle: "Create barcode",
@@ -636,6 +735,7 @@ export const dictionary: Record<Locale, SignInCopy> = {
     shareReplace: "Create a new barcode",
     shareLiveWithoutCode: "A link is already active, but the barcode is saved only on the device that created it. Creating a new one replaces that link.",
     shareInactive: "This link is not active",
+    shareFolderQuiet: "This folder has no valid permits right now. The barcode stays active.",
     settingsTitle: "Settings",
     settingsReminder: "When the reminder arrives",
     settingsReminderHint: "A reminder before a permit expires. It applies to every permit, unless one permit has its own time.",

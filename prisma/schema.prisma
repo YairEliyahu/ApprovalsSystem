@@ -64,6 +64,7 @@ model Folder {
   createdAt DateTime @default(now())
 
   documents Document[]
+  shareLinks ShareLink[]
 
   @@index([userId])
 }
@@ -101,13 +102,18 @@ model Document {
   @@index([folderId])
 }
 
-/// קישור לברקוד. הטוקן שבכתובת נשמר רק כ-hash.
-/// כש-followsPermits דלוק אין שעת סיום: הקישור חי כל עוד נשאר אישור בתוקף.
+/// קישור לברקוד. הטוקן שבכתובת נשמר כ-hash.
+/// בברקוד קבוע של תיקייה נשמר גם עותק מוצפן של הטוקן, כדי להציג שוב את אותו קוד.
+/// כש-followsPermits דלוק אין שעת סיום. בלי תיקייה הקישור חי כל עוד נשאר אישור בתוקף ממה שנבחר.
+/// עם תיקייה הקישור נשאר עד ביטול, והסריקה לוקחת את האישורים שבתוקף בתיקייה באותו רגע.
 model ShareLink {
   id             String    @id @default(cuid())
   userId         String
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId       String?
+  folder         Folder?   @relation(fields: [folderId], references: [id], onDelete: Cascade)
   tokenHash      String    @unique
+  tokenSeal      String?
   expiresAt      DateTime?
   followsPermits Boolean   @default(false)
   revokedAt      DateTime?
@@ -118,6 +124,7 @@ model ShareLink {
   views ShareView[]
 
   @@index([userId])
+  @@index([folderId])
 }
 
 /// מסמך שנכלל בקישור, לפי סדר ההופעה ב-PDF.
